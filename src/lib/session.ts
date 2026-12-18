@@ -2,8 +2,7 @@ import "server-only";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
-
-export type Role = "customer" | "manager" | "admin";
+import type { Role } from "@/lib/roles";
 
 // Reads the session cookie from the incoming request. Returns null if nobody is signed in.
 export const getSession = async () => {
