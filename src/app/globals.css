@@ -2,43 +2,69 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* We have no dark mode, so `dark:` classes only apply inside a `.dark` element (which we never use) */
 @custom-variant dark (&:is(.dark *));
 
+/* Dawat Co palette (approved design, 02-architecture section 9).
+   `static` makes Tailwind always write every variable, even ones no class uses yet. */
+@theme static {
+  --color-emerald-*: initial; /* remove Tailwind's default emerald shades, we use our own */
+
+  --color-cream: #fbf6ec;
+  --color-sand: #f7ecd3;
+  --color-sand-deep: #efd9a8;
+  --color-emerald: #0b5d47;
+  --color-emerald-light: #1e8a6b;
+  --color-emerald-deep: #063b2e;
+  --color-emerald-darkest: #04271f;
+  --color-saffron: #f7c25a;
+  --color-saffron-deep: #e8932a;
+  --color-on-saffron: #2a1204; /* text on saffron is always this dark brown, never white */
+  --color-copper: #b7660f;
+  --color-copper-mid: #c8741a;
+  --color-copper-light: #e0902a;
+  --color-copper-dark: #6e3208;
+  --color-ink: #10231c;
+  --color-mint: #e4f3ec;
+  --color-line: #efe3c8;
+  --color-success: #16a34a;
+  --color-danger: #dc2626;
+
+  --radius-card: 1.5rem; /* 24px */
+  --radius-panel: 2rem; /* 32px */
+
+  --shadow-brand: 0 8px 20px rgb(10 75 58 / 0.25);
+  --shadow-action: 0 8px 22px rgb(232 147 42 / 0.35);
+}
+
+/* Connects the font variables set in layout.tsx to Tailwind's `font-sans` and `font-serif` */
+@theme inline {
+  --font-sans: var(--font-figtree);
+  --font-serif: var(--font-instrument-serif);
+  --font-heading: var(--font-figtree);
+}
+
+/* Tells shadcn components which of our colours to use */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -49,72 +75,25 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: var(--color-cream);
+  --foreground: var(--color-ink);
+  --card: #ffffff;
+  --card-foreground: var(--color-ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-emerald);
+  --primary-foreground: #ffffff;
+  --secondary: var(--color-mint);
+  --secondary-foreground: var(--color-emerald);
+  --muted: var(--color-mint);
+  --muted-foreground: #52645b; /* secondary text */
+  --accent: var(--color-mint);
+  --accent-foreground: var(--color-emerald);
+  --destructive: var(--color-danger);
+  --border: var(--color-line);
+  --input: var(--color-line);
+  --ring: var(--color-emerald-light);
+  --radius: 0.75rem;
 }
 
 @layer base {
@@ -127,4 +106,26 @@
   html {
     @apply font-sans;
   }
+}
+
+/* Reusable looks from the design. Use them like normal Tailwind classes. */
+@utility btn-brand {
+  @apply bg-linear-135/srgb from-emerald to-emerald-light text-white shadow-brand hover:brightness-110;
+}
+
+@utility btn-action {
+  @apply bg-linear-135/srgb from-saffron to-saffron-deep text-on-saffron shadow-action hover:brightness-105;
+}
+
+@utility heading-sans {
+  @apply font-sans font-extrabold tracking-tight text-ink;
+}
+
+@utility heading-serif {
+  @apply font-serif italic bg-linear-90/srgb from-copper to-copper-light bg-clip-text text-transparent;
+}
+
+/* The signature arch shape of the category tiles */
+@utility rounded-arch {
+  border-radius: 120px 120px 24px 24px;
 }
