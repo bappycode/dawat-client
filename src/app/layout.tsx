@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Figtree, Instrument_Serif } from "next/font/google";
+import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
 const figtree = Figtree({
@@ -25,7 +26,10 @@ const RootLayout = ({ children }: LayoutProps<"/">) => {
       lang="en"
       className={`${figtree.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <Toaster />
+      </body>
     </html>
   );
 };
