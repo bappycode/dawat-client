@@ -1,16 +1,8 @@
 import type { ReactNode } from "react";
-import { Footer } from "@/components/layout/footer";
-import { Navbar } from "@/components/layout/navbar";
+import { SiteShell } from "@/components/layout/site-shell";
 
-// Wraps every public page with the navbar on top and the footer at the bottom
 const PublicLayout = ({ children }: { children: ReactNode }) => {
-  return (
-    <>
-      <Navbar />
-      <main className="flex flex-1 flex-col">{children}</main>
-      <Footer />
-    </>
-  );
+  return <SiteShell>{children}</SiteShell>;
 };
 
 export default PublicLayout;
