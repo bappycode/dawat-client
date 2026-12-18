@@ -13,6 +13,7 @@
   --color-cream: #fbf6ec;
   --color-sand: #f7ecd3;
   --color-sand-deep: #efd9a8;
+  --color-sand-line: #e3c98f; /* borders on sand backgrounds */
   --color-emerald: #0b5d47;
   --color-emerald-light: #1e8a6b;
   --color-emerald-deep: #063b2e;
@@ -25,6 +26,7 @@
   --color-copper-light: #e0902a;
   --color-copper-dark: #6e3208;
   --color-ink: #10231c;
+  --color-ink-soft: #40544b; /* body text on sand backgrounds */
   --color-mint: #e4f3ec;
   --color-line: #efe3c8;
   --color-success: #16a34a;

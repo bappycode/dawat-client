@@ -2,14 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { navLinks } from "@/lib/nav-links";
 import { cn } from "@/lib/utils";
-
-const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "Catering Services", href: "/packages" },
-  { label: "About Us", href: "/about" },
-  { label: "Contact", href: "/contact" },
-];
 
 const isActive = (pathname: string, href: string) =>
   href === "/" ? pathname === "/" : pathname.startsWith(href);

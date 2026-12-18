@@ -1,4 +1,15 @@
 import Link from "next/link";
+import { cn } from "@/lib/utils";
+
+// "Dawat" in serif italic and "Co" in bold sans
+export const Wordmark = ({ size = "md" }: { size?: "md" | "lg" }) => (
+  <span className="flex items-baseline gap-1">
+    <span className={cn("font-serif leading-none italic", size === "lg" ? "text-4xl" : "text-[32px]")}>
+      Dawat
+    </span>
+    <span className={cn("font-extrabold tracking-tight", size === "lg" ? "text-xl" : "text-lg")}>Co</span>
+  </span>
+);
 
 export const Logo = () => (
   <Link href="/" className="flex items-center gap-2.5 text-ink">
@@ -17,9 +28,6 @@ export const Logo = () => (
         <path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 8V6" />
       </svg>
     </span>
-    <span className="flex items-baseline gap-1">
-      <span className="font-serif text-[32px] leading-none italic">Dawat</span>
-      <span className="text-lg font-extrabold tracking-tight">Co</span>
-    </span>
+    <Wordmark />
   </Link>
 );
