@@ -20,18 +20,27 @@ export class ApiError extends Error {
   }
 }
 
-export const apiFetch = async <T>(path: string, options: RequestInit = {}): Promise<T> => {
+// `token` is optional. When given, it is sent as "Authorization: Bearer <token>".
+type ApiFetchOptions = RequestInit & { token?: string | null };
+
+export const apiFetch = async <T>(path: string, options: ApiFetchOptions = {}): Promise<T> => {
   const apiUrl = process.env.NEXT_PUBLIC_API_URL;
   if (!apiUrl) {
     throw new Error("NEXT_PUBLIC_API_URL is not set");
   }
 
+  const { token, ...fetchOptions } = options;
+
   let response: Response;
   try {
     response = await fetch(`${apiUrl}${path}`, {
       cache: "no-store",
-      ...options,
-      headers: { "Content-Type": "application/json", ...options.headers },
+      ...fetchOptions,
+      headers: {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...fetchOptions.headers,
+      },
     });
   } catch {
     throw new ApiError("Could not reach the server", 0);
