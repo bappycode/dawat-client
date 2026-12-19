@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 // and re-renders what it already had, so the page would stay broken.)
 const PackagesError = ({ retry }: { error: Error; retry: () => void }) => (
   <section className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-4 px-6 py-24 text-center">
-    <h1 className="heading-sans text-3xl">We could not load the packages</h1>
+    <h1 className="heading-sans text-3xl">We could not load this page</h1>
     <p className="text-muted-foreground">Something went wrong on our side. Please try again in a moment.</p>
     <Button variant="action" onClick={() => retry()}>
       Try again
