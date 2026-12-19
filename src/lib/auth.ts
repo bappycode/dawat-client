@@ -17,6 +17,16 @@ export const auth = betterAuth({
     autoSignIn: true, // sign the user in right after registering
   },
 
+  // "Continue with Google". Google must allow the redirect address
+  // <BETTER_AUTH_URL>/api/auth/callback/google (set in the Google Cloud Console).
+  socialProviders: {
+    google: {
+      clientId: process.env.GOOGLE_CLIENT_ID!,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+      prompt: "select_account", // always let the person pick which Google account to use
+    },
+  },
+
   // The browser session cookie lasts 7 days. It renews while the user keeps using the site.
   session: {
     expiresIn: 60 * 60 * 24 * 7,

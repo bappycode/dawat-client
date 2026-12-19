@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AuthCard } from "@/components/auth/auth-card";
 import { RegisterForm } from "@/components/auth/register-form";
+import { SocialLogin } from "@/components/auth/social-login";
 import { dashboardPathFor } from "@/lib/roles";
 import { getSession } from "@/lib/session";
 
@@ -28,6 +29,7 @@ const RegisterPage = async () => {
       }
     >
       <RegisterForm />
+      <SocialLogin next={null} />
     </AuthCard>
   );
 };
