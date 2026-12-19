@@ -1,4 +1,4 @@
-import { apiFetchWithMeta } from "@/lib/api-client";
+import { apiFetch, apiFetchWithMeta } from "@/lib/api-client";
 
 // One card in the packages list (this is what GET /packages sends for each package)
 export type PackageListItem = {
@@ -18,6 +18,18 @@ export type ListMeta = {
   limit: number;
   totalPages: number;
 };
+
+// One category, as GET /categories sends it
+export type CategoryItem = {
+  id: string;
+  name: string;
+  slug: string;
+  description: string;
+  image: string;
+  packageCount: number; // how many packages the public can see in it
+};
+
+export const getCategories = () => apiFetch<CategoryItem[]>("/categories");
 
 // Asks the API for a page of packages. The API does the filtering and the cutting into pages.
 export const getPackages = (query = "") =>
