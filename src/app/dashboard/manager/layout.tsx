@@ -12,7 +12,7 @@ const ManagerLayout = async ({ children }: { children: ReactNode }) => {
     <DashboardShell
       nav={managerNav}
       roleLabel="Catering manager"
-      user={{ name: user.name, email: user.email }}
+      user={{ name: user.name, email: user.email, image: user.image }}
       dashboardHref="/dashboard/manager"
       profileHref="/dashboard/manager/profile"
     >

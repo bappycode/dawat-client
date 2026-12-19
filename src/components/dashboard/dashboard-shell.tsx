@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Logo } from "@/components/layout/logo";
+import { UserAvatar } from "@/components/layout/user-avatar";
 import type { DashboardNavItem } from "@/lib/dashboard-nav";
 import { DashboardHeader } from "./dashboard-header";
 import { DashboardNav } from "./dashboard-nav";
@@ -7,7 +8,7 @@ import { DashboardNav } from "./dashboard-nav";
 type DashboardShellProps = {
   nav: DashboardNavItem[];
   roleLabel: string; // for example "Catering manager"
-  user: { name: string; email: string };
+  user: { name: string; email: string; image?: string | null };
   dashboardHref: string; // this dashboard's home
   profileHref: string;
   children: ReactNode;
@@ -28,12 +29,11 @@ export const DashboardShell = ({ nav, roleLabel, user, dashboardHref, profileHre
       <DashboardNav items={nav} className="flex flex-col gap-1" />
 
       <div className="mt-auto flex items-center gap-3 rounded-card bg-sand p-3.5">
-        <span
-          aria-hidden="true"
-          className="flex size-10 shrink-0 items-center justify-center rounded-full bg-linear-135/srgb from-saffron to-saffron-deep font-bold text-on-saffron"
-        >
-          {user.name.trim().charAt(0).toUpperCase() || "?"}
-        </span>
+        <UserAvatar
+          name={user.name}
+          image={user.image}
+          className="size-10 bg-linear-135/srgb from-saffron to-saffron-deep text-on-saffron"
+        />
         <div className="min-w-0 text-sm">
           <p className="truncate font-semibold text-ink">{user.name}</p>
           <p className="truncate text-[13px] text-ink-soft">{roleLabel}</p>

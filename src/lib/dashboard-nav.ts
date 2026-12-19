@@ -16,3 +16,8 @@ export const managerNav: DashboardNavItem[] = [
   { label: "Packages", href: "/dashboard/manager/packages", icon: "packages" },
   { label: "Profile", href: "/dashboard/manager/profile", icon: "profile" },
 ];
+
+export const customerNav: DashboardNavItem[] = [
+  { label: "Overview", href: "/dashboard/customer", icon: "overview", exact: true },
+  { label: "Profile", href: "/dashboard/customer/profile", icon: "profile" },
+];

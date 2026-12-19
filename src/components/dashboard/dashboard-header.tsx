@@ -6,7 +6,7 @@ import type { DashboardNavItem } from "@/lib/dashboard-nav";
 import { DashboardNav } from "./dashboard-nav";
 
 type DashboardHeaderProps = {
-  user: { name: string; email: string };
+  user: { name: string; email: string; image?: string | null };
   dashboardHref: string;
   profileHref: string;
   nav: DashboardNavItem[];
@@ -31,7 +31,13 @@ export const DashboardHeader = ({ user, dashboardHref, profileHref, nav }: Dashb
           <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
             <Link href="/">Back to website</Link>
           </Button>
-          <UserMenu name={user.name} email={user.email} dashboardHref={dashboardHref} profileHref={profileHref} />
+          <UserMenu
+            name={user.name}
+            email={user.email}
+            image={user.image}
+            dashboardHref={dashboardHref}
+            profileHref={profileHref}
+          />
         </div>
       </div>
 

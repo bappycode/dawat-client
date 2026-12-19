@@ -31,7 +31,7 @@ const ManagerProfilePage = async () => {
         <BusinessProfileForm profile={profile} />
       </ProfileSection>
       <ProfileSection id="personal" title="Personal details" description="Your own name and phone number. Only you and the team see these.">
-        <PersonalDetailsForm user={{ name: user.name, email: user.email, phone: user.phone }} />
+        <PersonalDetailsForm user={{ name: user.name, email: user.email, phone: user.phone, image: user.image }} />
       </ProfileSection>
     </>
   );

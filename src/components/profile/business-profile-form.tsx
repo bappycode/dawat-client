@@ -1,13 +1,16 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { FormField } from "@/components/forms/form-field";
 import { FormTextarea } from "@/components/forms/form-textarea";
+import { PhotoPicker } from "@/components/forms/photo-picker";
 import { Button } from "@/components/ui/button";
 import { authFetch } from "@/lib/auth-fetch";
+import { uploadImage } from "@/lib/upload-image";
 import { showApiError } from "@/lib/form-errors";
 import type { ManagerProfile } from "@/lib/manager-profile";
 import { businessProfileSchema, type BusinessProfileValues } from "@/lib/profile-schemas";
@@ -20,6 +23,8 @@ export const BusinessProfileForm = ({ profile }: { profile: ManagerProfile | nul
     handleSubmit,
     reset,
     setError,
+    setValue,
+    control,
     formState: { errors, isSubmitting, isDirty },
   } = useForm<BusinessProfileValues>({
     resolver: zodResolver(businessProfileSchema),
@@ -28,16 +33,35 @@ export const BusinessProfileForm = ({ profile }: { profile: ManagerProfile | nul
       description: profile?.description ?? "",
       phone: profile?.phone ?? "",
       address: profile?.address ?? "",
+      image: profile?.image,
     },
   });
 
+  const businessName = useWatch({ control, name: "businessName" });
+  const image = useWatch({ control, name: "image" });
+
+  // The photo uploads as soon as it is chosen, but it is only saved to the profile with the Save button
+  const [photoBusy, setPhotoBusy] = useState(false);
+  const [photoError, setPhotoError] = useState<string | null>(null);
+
+  const handlePhotoSelect = async (file: File) => {
+    setPhotoBusy(true);
+    setPhotoError(null);
+    try {
+      setValue("image", await uploadImage(file), { shouldDirty: true });
+    } catch (error) {
+      setPhotoError(error instanceof Error ? error.message : "The photo could not be uploaded");
+    } finally {
+      setPhotoBusy(false);
+    }
+  };
+
   const onSubmit = async (values: BusinessProfileValues) => {
     try {
-      // The API replaces the whole profile, so the saved photo must be sent back or it would be removed.
-      // (The photo itself is changed in the next step, when the upload button arrives.)
+      // The API replaces the whole profile, so the body always has every field (a missing photo is removed)
       await authFetch("/manager-profile", {
         method: "PATCH",
-        body: JSON.stringify({ ...values, image: profile?.image }),
+        body: JSON.stringify(values),
       });
     } catch (error) {
       showApiError(error, setError, "Could not save the business profile. Please try again.");
@@ -51,6 +75,19 @@ export const BusinessProfileForm = ({ profile }: { profile: ManagerProfile | nul
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
+      <PhotoPicker
+        label="Business photo"
+        name={businessName || "Business"}
+        url={image}
+        busy={photoBusy}
+        onSelect={handlePhotoSelect}
+        onRemove={() => setValue("image", undefined, { shouldDirty: true })}
+      />
+      {photoError && (
+        <p role="alert" className="-mt-3 text-sm text-danger">
+          {photoError}
+        </p>
+      )}
       <FormField
         id="businessName"
         label="Business name"

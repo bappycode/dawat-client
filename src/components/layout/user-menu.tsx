@@ -6,10 +6,12 @@ import { DropdownMenu } from "radix-ui";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { clearApiToken } from "@/lib/auth-token";
+import { UserAvatar } from "./user-avatar";
 
 type UserMenuProps = {
   name: string;
   email: string;
+  image?: string | null; // the profile photo, if the person added one
   dashboardHref: string;
   profileHref?: string; // only the dashboards pass this, so the public navbar menu stays as it was
 };
@@ -18,9 +20,8 @@ const itemClass =
   "flex cursor-pointer items-center rounded-xl px-3 py-2 text-sm font-medium text-ink outline-none data-[highlighted]:bg-mint";
 
 // The round avatar in the navbar. Click it to open the menu.
-export const UserMenu = ({ name, email, dashboardHref, profileHref }: UserMenuProps) => {
+export const UserMenu = ({ name, email, image, dashboardHref, profileHref }: UserMenuProps) => {
   const router = useRouter();
-  const initial = name.trim().charAt(0).toUpperCase() || "?";
 
   const handleLogout = async () => {
     const { error } = await authClient.signOut();
@@ -41,9 +42,13 @@ export const UserMenu = ({ name, email, dashboardHref, profileHref }: UserMenuPr
         <button
           type="button"
           aria-label="Open account menu"
-          className="flex size-11 cursor-pointer items-center justify-center rounded-full bg-linear-135/srgb from-emerald to-emerald-light text-base font-bold text-white shadow-brand outline-none focus-visible:ring-3 focus-visible:ring-ring/40"
+          className="cursor-pointer rounded-full shadow-brand outline-none focus-visible:ring-3 focus-visible:ring-ring/40"
         >
-          {initial}
+          <UserAvatar
+            name={name}
+            image={image}
+            className="size-11 bg-linear-135/srgb from-emerald to-emerald-light text-base text-white"
+          />
         </button>
       </DropdownMenu.Trigger>
 

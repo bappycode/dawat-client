@@ -19,6 +19,7 @@ export const businessProfileSchema = z.object({
   description: optionalText("Description", 1000),
   phone: phoneSchema,
   address: optionalText("Address", 200),
+  image: z.string().optional(), // the link of the business photo, filled in by the photo picker (not typed)
 });
 
 export const personalDetailsSchema = z.object({

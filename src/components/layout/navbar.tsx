@@ -32,6 +32,7 @@ export const Navbar = async () => {
           <UserMenu
             name={session.user.name}
             email={session.user.email}
+            image={session.user.image}
             dashboardHref={dashboardPathFor(session.user.role)}
           />
         ) : (
