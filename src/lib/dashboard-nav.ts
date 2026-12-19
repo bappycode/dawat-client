@@ -1,0 +1,18 @@
+// The sidebar links of each dashboard. A server layout passes the list to the shell.
+// `icon` is a name (not the icon itself) because only plain data can go from a server component
+// to a client component. The client part (dashboard-nav.tsx) turns the name into the icon.
+export type DashboardIcon = "overview" | "packages" | "profile";
+
+export type DashboardNavItem = {
+  label: string;
+  href: string;
+  icon: DashboardIcon;
+  exact?: boolean; // true: highlighted only on this exact page (the overview is the parent of the others)
+};
+
+// Only links to pages that exist. Each later spec adds its own (bookings, events, payments ...).
+export const managerNav: DashboardNavItem[] = [
+  { label: "Overview", href: "/dashboard/manager", icon: "overview", exact: true },
+  { label: "Packages", href: "/dashboard/manager/packages", icon: "packages" },
+  { label: "Profile", href: "/dashboard/manager/profile", icon: "profile" },
+];

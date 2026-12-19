@@ -11,13 +11,14 @@ type UserMenuProps = {
   name: string;
   email: string;
   dashboardHref: string;
+  profileHref?: string; // only the dashboards pass this, so the public navbar menu stays as it was
 };
 
 const itemClass =
   "flex cursor-pointer items-center rounded-xl px-3 py-2 text-sm font-medium text-ink outline-none data-[highlighted]:bg-mint";
 
 // The round avatar in the navbar. Click it to open the menu.
-export const UserMenu = ({ name, email, dashboardHref }: UserMenuProps) => {
+export const UserMenu = ({ name, email, dashboardHref, profileHref }: UserMenuProps) => {
   const router = useRouter();
   const initial = name.trim().charAt(0).toUpperCase() || "?";
 
@@ -61,6 +62,11 @@ export const UserMenu = ({ name, email, dashboardHref }: UserMenuProps) => {
           <DropdownMenu.Item asChild className={itemClass}>
             <Link href={dashboardHref}>Dashboard</Link>
           </DropdownMenu.Item>
+          {profileHref && (
+            <DropdownMenu.Item asChild className={itemClass}>
+              <Link href={profileHref}>Profile</Link>
+            </DropdownMenu.Item>
+          )}
           <DropdownMenu.Item className={itemClass} onSelect={handleLogout}>
             Logout
           </DropdownMenu.Item>

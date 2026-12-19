@@ -1,10 +1,24 @@
 import type { ReactNode } from "react";
+import { DashboardShell } from "@/components/dashboard/dashboard-shell";
+import { managerNav } from "@/lib/dashboard-nav";
 import { requireRole } from "@/lib/session";
 
-// Only signed-in, active catering managers get past this point
+// Only signed-in, active catering managers get past this point.
+// Every manager page then appears inside the dashboard frame (sidebar and header).
 const ManagerLayout = async ({ children }: { children: ReactNode }) => {
-  await requireRole("manager");
-  return children;
+  const { user } = await requireRole("manager");
+
+  return (
+    <DashboardShell
+      nav={managerNav}
+      roleLabel="Catering manager"
+      user={{ name: user.name, email: user.email }}
+      dashboardHref="/dashboard/manager"
+      profileHref="/dashboard/manager/profile"
+    >
+      {children}
+    </DashboardShell>
+  );
 };
 
 export default ManagerLayout;
