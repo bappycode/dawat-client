@@ -1,6 +1,6 @@
 "use client";
 
-import { LayoutDashboard, type LucideIcon, Package, UserRound } from "lucide-react";
+import { CalendarCheck, LayoutDashboard, type LucideIcon, Package, UserRound } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 const icons: Record<DashboardIcon, LucideIcon> = {
   overview: LayoutDashboard,
   packages: Package,
+  bookings: CalendarCheck,
   profile: UserRound,
 };
 

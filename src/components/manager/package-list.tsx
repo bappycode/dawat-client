@@ -121,13 +121,13 @@ export const PackageList = () => {
 
       {meta && meta.totalPages > 1 && (
         <nav aria-label="Pagination" className="flex items-center justify-between gap-3 pt-2">
-          <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => setPage(page - 1)}>
+          <Button variant="outline" size="sm" className="max-md:h-11" disabled={page <= 1} onClick={() => setPage(page - 1)}>
             Previous
           </Button>
           <p className="text-sm text-ink-soft">
             Page {meta.page} of {meta.totalPages} · {meta.total} packages
           </p>
-          <Button variant="outline" size="sm" disabled={page >= meta.totalPages} onClick={() => setPage(page + 1)}>
+          <Button variant="outline" size="sm" className="max-md:h-11" disabled={page >= meta.totalPages} onClick={() => setPage(page + 1)}>
             Next
           </Button>
         </nav>

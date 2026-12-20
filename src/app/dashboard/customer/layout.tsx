@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { DashboardShell } from "@/components/dashboard/dashboard-shell";
+import { QueryProvider } from "@/components/providers/query-provider";
 import { customerNav } from "@/lib/dashboard-nav";
 import { requireRole } from "@/lib/session";
 
@@ -16,7 +17,7 @@ const CustomerLayout = async ({ children }: { children: ReactNode }) => {
       dashboardHref="/dashboard/customer"
       profileHref="/dashboard/customer/profile"
     >
-      {children}
+      <QueryProvider>{children}</QueryProvider>
     </DashboardShell>
   );
 };

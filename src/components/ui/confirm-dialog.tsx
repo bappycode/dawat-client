@@ -9,12 +9,13 @@ type ConfirmDialogProps = {
   title: string;
   description: string; // say what will happen
   confirmLabel: string;
+  cancelLabel?: string; // the button that closes the box without doing anything (default "Cancel")
   onConfirm: () => void;
 };
 
 // "Are you sure?" box for actions that cannot be undone. Radix handles the focus and the keyboard
 // (Escape cancels, Tab stays inside the box), so it is accessible without extra code.
-export const ConfirmDialog = ({ trigger, title, description, confirmLabel, onConfirm }: ConfirmDialogProps) => (
+export const ConfirmDialog = ({ trigger, title, description, confirmLabel, cancelLabel = "Cancel", onConfirm }: ConfirmDialogProps) => (
   <AlertDialog.Root>
     <AlertDialog.Trigger asChild>{trigger}</AlertDialog.Trigger>
     <AlertDialog.Portal>
@@ -24,7 +25,7 @@ export const ConfirmDialog = ({ trigger, title, description, confirmLabel, onCon
         <AlertDialog.Description className="mt-2 text-sm text-ink-soft">{description}</AlertDialog.Description>
         <div className="mt-6 flex flex-wrap justify-end gap-3">
           <AlertDialog.Cancel asChild>
-            <Button variant="outline">Cancel</Button>
+            <Button variant="outline">{cancelLabel}</Button>
           </AlertDialog.Cancel>
           <AlertDialog.Action asChild>
             <Button variant="destructive" onClick={onConfirm}>
