@@ -1,26 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { BusinessCard } from "@/components/packages/business-card";
 import { PackageBookingCard } from "@/components/packages/package-booking-card";
 import { PackageCover } from "@/components/packages/package-cover";
 import { PackageGallery } from "@/components/packages/package-gallery";
 import { PackageMenu } from "@/components/packages/package-menu";
 import { ApiError } from "@/lib/api-client";
+import { loadPackageOr404 } from "@/lib/load-package";
 import { getPackage } from "@/lib/packages";
 
 type PackagePageProps = { params: Promise<{ id: string }> }; // the [id] part of the URL
-
-// Loads the package. If the API says "not found" (made-up id, hidden or deleted package),
-// we show our own 404 page. Any other problem (API down) goes to error.tsx.
-const loadPackage = async (id: string) => {
-  try {
-    return await getPackage(id);
-  } catch (error) {
-    if (error instanceof ApiError && error.statusCode === 404) notFound();
-    throw error;
-  }
-};
 
 // The browser tab title. getPackage is cached, so this does not make a second API call.
 export const generateMetadata = async ({ params }: PackagePageProps): Promise<Metadata> => {
@@ -36,7 +25,7 @@ export const generateMetadata = async ({ params }: PackagePageProps): Promise<Me
 };
 
 const PackageDetailsPage = async ({ params }: PackagePageProps) => {
-  const item = await loadPackage((await params).id);
+  const item = await loadPackageOr404((await params).id);
 
   return (
     <section className="mx-auto w-full max-w-6xl px-6 py-10">

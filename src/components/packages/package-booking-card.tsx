@@ -4,7 +4,7 @@ import { formatTaka } from "@/lib/format";
 
 type PackageBookingCardProps = { id: string; pricePerPerson: number; minGuests: number };
 
-// The price and the Book button. The booking page itself comes in a later spec.
+// The price and the Book button
 export const PackageBookingCard = ({ id, pricePerPerson, minGuests }: PackageBookingCardProps) => (
   <div className="rounded-panel border border-line bg-white p-6">
     <p>
