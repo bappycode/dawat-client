@@ -5,6 +5,7 @@ import { PackageBookingCard } from "@/components/packages/package-booking-card";
 import { PackageCover } from "@/components/packages/package-cover";
 import { PackageGallery } from "@/components/packages/package-gallery";
 import { PackageMenu } from "@/components/packages/package-menu";
+import { PackageReviews } from "@/components/reviews/package-reviews";
 import { ApiError } from "@/lib/api-client";
 import { loadPackageOr404 } from "@/lib/load-package";
 import { getPackage } from "@/lib/packages";
@@ -82,6 +83,8 @@ const PackageDetailsPage = async ({ params }: PackagePageProps) => {
               <p className="mt-3 whitespace-pre-line rounded-card bg-sand p-5 text-ink-soft">{item.additionalInfo}</p>
             </div>
           )}
+
+          <PackageReviews packageId={item.id} />
         </div>
       </div>
     </section>

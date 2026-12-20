@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BookingStatusCard } from "@/components/bookings/booking-status-card";
 import { BookingSummary } from "@/components/bookings/booking-summary";
+import { BookingReview } from "@/components/reviews/booking-review";
 import { CancelBookingButton } from "@/components/bookings/cancel-booking-button";
 import { PayButton } from "@/components/bookings/pay-button";
 import { PaymentReturn } from "@/components/bookings/payment-return";
@@ -36,7 +37,10 @@ const CustomerBookingPage = async ({ params, searchParams }: PageProps<"/dashboa
       )}
 
       <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <BookingSummary booking={booking} />
+        <div className="space-y-8">
+          <BookingSummary booking={booking} />
+          <BookingReview booking={booking} viewer="customer" />
+        </div>
         <BookingStatusCard booking={booking} viewer="customer">
           {booking.status === "pending" && <CancelBookingButton id={booking.id} />}
           {booking.awaitingPayment && (

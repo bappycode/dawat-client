@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BookingStatusCard } from "@/components/bookings/booking-status-card";
 import { BookingSummary } from "@/components/bookings/booking-summary";
+import { BookingReview } from "@/components/reviews/booking-review";
 import { ManagerBookingActions } from "@/components/bookings/manager-booking-actions";
 import { PageHeading } from "@/components/dashboard/page-heading";
 import { nextSteps } from "@/lib/bookings";
@@ -29,7 +30,10 @@ const ManagerBookingPage = async ({ params }: PageProps<"/dashboard/manager/book
       <PageHeading title="Customer" accent="booking" description={booking.snapshot.name} />
 
       <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <BookingSummary booking={booking} />
+        <div className="space-y-8">
+          <BookingSummary booking={booking} />
+          <BookingReview booking={booking} viewer="manager" />
+        </div>
         <BookingStatusCard booking={booking} viewer="manager">
           {hasActions && <ManagerBookingActions id={booking.id} status={booking.status} />}
         </BookingStatusCard>

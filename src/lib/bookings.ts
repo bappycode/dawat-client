@@ -1,5 +1,6 @@
 import { authFetch, authFetchWithMeta } from "@/lib/auth-fetch";
 import type { MenuItem } from "@/lib/packages";
+import type { MyReview } from "@/lib/reviews";
 
 // The same list as the API (event types a customer can choose from)
 export const eventTypes = [
@@ -79,6 +80,7 @@ export type BookingDetails = BookingListItem & {
   };
   statusHistory: { status: BookingStatus; at: string; note?: string }[];
   rejectionReason?: string;
+  review: MyReview | null; // the customer's review, once written
   customer?: { name: string; phone: string }; // managers only
   business?: { name: string; phone?: string; address?: string }; // customers only
 };
