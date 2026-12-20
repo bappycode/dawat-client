@@ -34,9 +34,14 @@ const ManagerDashboardPage = () => (
       accent="overview"
       description="Your packages, bookings and revenue in one place."
       action={
-        <Button asChild variant="action">
-          <Link href="/dashboard/manager/packages?new=1">Add a package</Link>
-        </Button>
+        <div className="flex flex-wrap gap-3">
+          <Button asChild variant="outline">
+            <Link href="/dashboard/manager/bookings">View bookings</Link>
+          </Button>
+          <Button asChild variant="action">
+            <Link href="/dashboard/manager/packages?new=1">Add a package</Link>
+          </Button>
+        </div>
       }
     />
 

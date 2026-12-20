@@ -14,6 +14,7 @@ export type DashboardNavItem = {
 export const managerNav: DashboardNavItem[] = [
   { label: "Overview", href: "/dashboard/manager", icon: "overview", exact: true },
   { label: "Packages", href: "/dashboard/manager/packages", icon: "packages" },
+  { label: "Bookings", href: "/dashboard/manager/bookings", icon: "bookings" },
   { label: "Profile", href: "/dashboard/manager/profile", icon: "profile" },
 ];
 

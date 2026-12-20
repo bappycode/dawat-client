@@ -115,3 +115,31 @@ export const fetchMyBookings = ({ status, page }: { status: BookingTab; page: nu
 };
 
 export const cancelMyBooking = (id: string) => authFetch<BookingDetails>(`/bookings/${id}/cancel`, { method: "PATCH" });
+
+// ---------------------------------------------------------------------------
+// Manager actions (accept, reject, move to the next step)
+// ---------------------------------------------------------------------------
+
+// A manager works through requests first, so "Pending" comes first and "All" is last
+export const managerBookingTabs = [...bookingTabs.slice(1), bookingTabs[0]];
+
+export type ProgressStatus = "preparation" | "in_progress" | "completed";
+
+// The one button a manager sees after accepting: what comes next, in order
+export const nextSteps: Partial<Record<BookingStatus, { status: ProgressStatus; label: string }>> = {
+  confirmed: { status: "preparation", label: "Start preparation" },
+  preparation: { status: "in_progress", label: "Start event" },
+  in_progress: { status: "completed", label: "Mark completed" },
+};
+
+export const acceptBooking = (id: string) =>
+  authFetch<BookingDetails>(`/bookings/${id}/decision`, { method: "PATCH", body: JSON.stringify({ action: "accept" }) });
+
+export const rejectBooking = (id: string, reason: string) =>
+  authFetch<BookingDetails>(`/bookings/${id}/decision`, {
+    method: "PATCH",
+    body: JSON.stringify({ action: "reject", reason }),
+  });
+
+export const moveBooking = (id: string, status: ProgressStatus) =>
+  authFetch<BookingDetails>(`/bookings/${id}/progress`, { method: "PATCH", body: JSON.stringify({ status }) });

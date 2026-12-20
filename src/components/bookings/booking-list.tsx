@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
-import { type BookingTab, bookingTabs, fetchMyBookings } from "@/lib/bookings";
+import { type BookingTab, bookingTabs, fetchMyBookings, managerBookingTabs } from "@/lib/bookings";
 import { cn } from "@/lib/utils";
 import { BookingRow } from "./booking-row";
 
@@ -21,7 +21,9 @@ const ListSkeleton = () => (
 // The bookings list for a customer or a manager: status tabs, rows and paging.
 // The API only ever sends the signed-in person's own bookings, so both roles share this component.
 export const BookingList = ({ role }: BookingListProps) => {
-  const [status, setStatus] = useState<BookingTab>("all");
+  // A manager starts on "Pending" (the requests waiting for an answer), a customer on "All"
+  const tabs = role === "manager" ? managerBookingTabs : bookingTabs;
+  const [status, setStatus] = useState<BookingTab>(tabs[0].value);
   const [page, setPage] = useState(1);
 
   const { data, error, isPending, isFetching, refetch } = useQuery({
@@ -41,9 +43,9 @@ export const BookingList = ({ role }: BookingListProps) => {
   const detailsPath = `/dashboard/${role}/bookings`;
 
   return (
-    <section aria-label="Your bookings" className="space-y-5">
+    <section aria-label="Bookings" className="space-y-5">
       <div role="tablist" aria-label="Filter by status" className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
-        {bookingTabs.map((tab) => (
+        {tabs.map((tab) => (
           <button
             key={tab.value}
             type="button"
