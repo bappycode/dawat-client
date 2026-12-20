@@ -3,6 +3,7 @@
 import { LayoutDashboard, type LucideIcon, Package, UserRound } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import type { DashboardIcon, DashboardNavItem } from "@/lib/dashboard-nav";
 import { cn } from "@/lib/utils";
 
@@ -23,9 +24,15 @@ type DashboardNavProps = {
 // The only client part of the dashboard menu: it needs the current URL to highlight the active page
 export const DashboardNav = ({ items, className }: DashboardNavProps) => {
   const pathname = usePathname();
+  const navRef = useRef<HTMLElement>(null);
+
+  // On phones the menu is a sideways scrolling row: bring the current page into view
+  useEffect(() => {
+    navRef.current?.querySelector("[aria-current=page]")?.scrollIntoView({ inline: "center", block: "nearest" });
+  }, [pathname]);
 
   return (
-    <nav aria-label="Dashboard" className={className}>
+    <nav ref={navRef} aria-label="Dashboard" className={className}>
       {items.map((item) => {
         const Icon = icons[item.icon];
         const active = isActive(pathname, item);

@@ -50,6 +50,8 @@ const toRequestBody = (values: PackageFormValues) => ({
 // One form for both creating and editing a package.
 // New: two buttons, "Save as draft" and "Publish". Edit: "Save changes" (the status is changed from the list).
 export const PackageForm = ({ categories, existing, onSaved, onCancel }: PackageFormProps) => {
+  // The old category may have been switched off by an admin since this package was saved
+  const categoryGone = !!existing && !categories.some((category) => category.id === existing.categoryId);
   const queryClient = useQueryClient();
 
   const form = useForm<PackageFormValues>({
@@ -124,8 +126,15 @@ export const PackageForm = ({ categories, existing, onSaved, onCancel }: Package
               error={errors.description?.message}
               {...register("description")}
             />
-            <FormSelect id="categoryId" label="Category" error={errors.categoryId?.message} {...register("categoryId")}>
+            <FormSelect
+              id="categoryId"
+              label="Category"
+              hint={categoryGone ? "This package's category is no longer available. You can keep it or choose another." : undefined}
+              error={errors.categoryId?.message}
+              {...register("categoryId")}
+            >
               <option value="">Choose a category</option>
+              {categoryGone && <option value={existing.categoryId}>Current category (no longer available)</option>}
               {categories.map((category) => (
                 <option key={category.id} value={category.id}>
                   {category.name}
