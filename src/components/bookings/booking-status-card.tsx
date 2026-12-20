@@ -27,7 +27,13 @@ export const BookingStatusCard = ({ booking, viewer, children }: BookingStatusCa
     {booking.awaitingPayment && (
       <p role="status" className="rounded-card bg-saffron/30 p-4 text-sm text-copper-dark">
         <span className="font-semibold">Awaiting payment.</span>{" "}
-        {viewer === "customer" ? "The event is done. You will be able to pay here soon." : "The event is done. The customer has not paid yet."}
+        {viewer === "customer" ? "The event is done. Pay below to finish this booking." : "The event is done. The customer has not paid yet."}
+      </p>
+    )}
+
+    {booking.paymentStatus === "paid" && (
+      <p role="status" className="rounded-card bg-mint p-4 text-sm text-emerald-deep">
+        <span className="font-semibold">Paid.</span> {viewer === "customer" ? "Thank you, this booking is paid in full." : "The customer has paid in full."}
       </p>
     )}
 

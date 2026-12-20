@@ -4,14 +4,18 @@ import { notFound } from "next/navigation";
 import { BookingStatusCard } from "@/components/bookings/booking-status-card";
 import { BookingSummary } from "@/components/bookings/booking-summary";
 import { CancelBookingButton } from "@/components/bookings/cancel-booking-button";
+import { PayButton } from "@/components/bookings/pay-button";
+import { PaymentReturn } from "@/components/bookings/payment-return";
 import { PageHeading } from "@/components/dashboard/page-heading";
 import { getMyBooking } from "@/lib/bookings-server";
 
 export const metadata: Metadata = { title: "Booking | Dawat Co" };
 
 // One of the customer's bookings. Someone else's booking or a made-up id gives the 404 page.
-const CustomerBookingPage = async ({ params }: PageProps<"/dashboard/customer/bookings/[id]">) => {
+const CustomerBookingPage = async ({ params, searchParams }: PageProps<"/dashboard/customer/bookings/[id]">) => {
   const booking = await getMyBooking((await params).id);
+  // Stripe sends the customer back with ?payment=success&session_id=... or ?payment=cancelled
+  const { payment, session_id: sessionId } = await searchParams;
 
   if (!booking) {
     notFound();
@@ -24,10 +28,20 @@ const CustomerBookingPage = async ({ params }: PageProps<"/dashboard/customer/bo
       </Link>
       <PageHeading title="Your" accent="booking" description={booking.snapshot.name} />
 
+      {payment === "success" && typeof sessionId === "string" && <PaymentReturn sessionId={sessionId} />}
+      {payment === "cancelled" && (
+        <p role="status" className="rounded-card bg-sand p-4 text-sm text-ink-soft">
+          Payment cancelled. Nothing was charged. You can pay again any time.
+        </p>
+      )}
+
       <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
         <BookingSummary booking={booking} />
         <BookingStatusCard booking={booking} viewer="customer">
           {booking.status === "pending" && <CancelBookingButton id={booking.id} />}
+          {booking.awaitingPayment && (
+            <PayButton bookingId={booking.id} amount={booking.totalAmount} paymentStatus={booking.paymentStatus} />
+          )}
         </BookingStatusCard>
       </div>
     </>

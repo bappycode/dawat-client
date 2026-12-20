@@ -3,6 +3,7 @@ import { PackageCover } from "@/components/packages/package-cover";
 import { type BookingListItem, eventTypeLabel } from "@/lib/bookings";
 import { formatEventDate, formatTaka } from "@/lib/format";
 import { BookingStatusBadge } from "./booking-status-badge";
+import { PaymentBadge } from "./payment-badge";
 
 type BookingRowProps = { item: BookingListItem; href: string };
 
@@ -28,11 +29,7 @@ export const BookingRow = ({ item, href }: BookingRowProps) => (
 
       <div className="flex flex-wrap items-center gap-2">
         <BookingStatusBadge status={item.status} />
-        {item.awaitingPayment && (
-          <span className="inline-flex rounded-full bg-saffron/30 px-3 py-1 text-xs font-semibold text-copper-dark">
-            Awaiting payment
-          </span>
-        )}
+        <PaymentBadge booking={item} />
       </div>
     </Link>
   </li>
