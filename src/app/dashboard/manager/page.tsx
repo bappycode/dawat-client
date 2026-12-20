@@ -16,7 +16,7 @@ const steps = [
   {
     title: "Add your first package",
     text: "Describe the food, set a price per person and add photos. You can save it as a draft first.",
-    href: "/dashboard/manager/packages/new",
+    href: "/dashboard/manager/packages?new=1",
     action: "Add a package",
   },
   {
@@ -35,7 +35,7 @@ const ManagerDashboardPage = () => (
       description="Your packages, bookings and revenue in one place."
       action={
         <Button asChild variant="action">
-          <Link href="/dashboard/manager/packages/new">Add a package</Link>
+          <Link href="/dashboard/manager/packages?new=1">Add a package</Link>
         </Button>
       }
     />

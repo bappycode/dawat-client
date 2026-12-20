@@ -9,11 +9,17 @@ import { requireRole } from "@/lib/session";
 export const metadata: Metadata = { title: "Profile | Dawat Co" };
 
 // A server page: it loads the data, the two small forms below are the only client parts.
-const ManagerProfilePage = async () => {
-  const [{ user }, profile] = await Promise.all([requireRole("manager"), getMyBusinessProfile()]);
+const ManagerProfilePage = async ({ searchParams }: PageProps<"/dashboard/manager/profile">) => {
+  const [{ user }, profile, { setup }] = await Promise.all([requireRole("manager"), getMyBusinessProfile(), searchParams]);
 
   return (
     <>
+      {/* The "Add a package" page sends managers here when the business is not set up yet */}
+      {setup === "package" && !profile && (
+        <p role="status" className="rounded-card border border-saffron bg-saffron/10 px-5 py-4 text-sm font-medium text-ink">
+          Set up your business first. Customers see these details on every package, so you need them before adding one.
+        </p>
+      )}
       <PageHeading
         title="Your"
         accent="profile"

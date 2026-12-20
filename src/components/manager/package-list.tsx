@@ -101,7 +101,9 @@ export const PackageList = () => {
           </p>
           {!isFiltered && (
             <Button asChild variant="action" className="mt-5">
-              <Link href="/dashboard/manager/packages/new">Add a package</Link>
+              <Link href="/dashboard/manager/packages?new=1" scroll={false}>
+                Add a package
+              </Link>
             </Button>
           )}
         </div>

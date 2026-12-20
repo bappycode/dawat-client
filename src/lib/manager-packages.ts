@@ -1,4 +1,5 @@
 import { authFetch, authFetchWithMeta } from "@/lib/auth-fetch";
+import type { MenuCategory } from "@/lib/packages";
 
 export type PackageStatus = "published" | "unpublished" | "hidden_by_admin";
 
@@ -49,3 +50,21 @@ export const changePackageStatus = (id: string, status: "published" | "unpublish
   authFetch<ManagerPackageItem>(`/packages/${id}/status`, { method: "PATCH", body: JSON.stringify({ status }) });
 
 export const deletePackage = (id: string) => authFetch<void>(`/packages/${id}`, { method: "DELETE" });
+
+// One package with everything, as GET /packages/manage/:id sends it (the edit form starts from this)
+export type ManagerPackage = {
+  id: string;
+  name: string;
+  shortDescription: string;
+  description: string;
+  categoryId: string;
+  images: string[];
+  pricePerPerson: number;
+  minGuests: number;
+  menuItems: { name: string; description?: string; category: MenuCategory; image?: string }[];
+  additionalInfo?: string;
+  status: PackageStatus;
+};
+
+// One package for the edit form. The API says 404 when it is not yours, was deleted or does not exist.
+export const fetchMyPackage = (id: string) => authFetch<ManagerPackage>(`/packages/manage/${encodeURIComponent(id)}`);

@@ -67,7 +67,7 @@ export const PackageRow = ({ item, onDeleted }: PackageRowProps) => {
 
       <div className="flex flex-wrap items-center gap-2">
         <Button asChild variant="outline" size="sm" className="max-md:h-11">
-          <Link href={`/dashboard/manager/packages/${item.id}/edit`}>Edit</Link>
+          <Link href={`/dashboard/manager/packages?edit=${item.id}`} scroll={false}>Edit</Link>
         </Button>
         {item.status !== "hidden_by_admin" && (
           <Button variant="secondary" size="sm" className="max-md:h-11" disabled={busy} onClick={() => statusMutation.mutate(nextStatus)}>
