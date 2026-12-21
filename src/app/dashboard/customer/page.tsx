@@ -1,30 +1,50 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BookingStatusChart } from "@/components/dashboard/booking-status-chart";
+import { MoneyChart } from "@/components/dashboard/money-chart";
 import { PageHeading } from "@/components/dashboard/page-heading";
+import { RecentBookings } from "@/components/dashboard/recent-bookings";
+import { StatCards } from "@/components/dashboard/stat-cards";
 import { Button } from "@/components/ui/button";
+import { getDashboardData } from "@/lib/analytics-server";
+import { formatTaka } from "@/lib/format";
+import { requireRole } from "@/lib/session";
 
 export const metadata: Metadata = { title: "My dashboard | Dawat Co" };
 
-const CustomerDashboardPage = () => (
-  <>
-    <PageHeading
-      title="My"
-      accent="dashboard"
-      description="Your bookings and payments will appear here soon."
-      action={
-        <Button asChild variant="action">
-          <Link href="/packages">Browse packages</Link>
-        </Button>
-      }
-    />
-    <section className="rounded-panel border border-line bg-white p-6 sm:p-8">
-      <h2 className="heading-sans text-xl">Make it yours</h2>
-      <p className="mt-1 mb-5 text-sm text-ink-soft">Add a profile photo and your phone number so managers can reach you.</p>
-      <Button asChild variant="outline" size="sm">
-        <Link href="/dashboard/customer/profile">Open profile</Link>
-      </Button>
-    </section>
-  </>
-);
+const CustomerDashboardPage = async () => {
+  await requireRole("customer");
+  const [{ bookings, awaitingPayment, money }, recent] = await getDashboardData();
+
+  return (
+    <>
+      <PageHeading
+        title="My"
+        accent="dashboard"
+        description="Your bookings and payments at a glance."
+        action={
+          <Button asChild variant="action">
+            <Link href="/packages">Browse packages</Link>
+          </Button>
+        }
+      />
+
+      <StatCards
+        stats={[
+          { label: "My bookings", value: bookings.total, note: `${bookings.byStatus.pending ?? 0} waiting for a reply` },
+          { label: "To pay", value: awaitingPayment, note: "Completed events not paid yet", highlight: awaitingPayment > 0 },
+          { label: "Total paid", value: formatTaka(money.total), note: "All successful payments" },
+        ]}
+      />
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <MoneyChart title="My spending" months={money.months} />
+        <BookingStatusChart byStatus={bookings.byStatus} />
+      </div>
+
+      <RecentBookings items={recent} listHref="/dashboard/customer/bookings" />
+    </>
+  );
+};
 
 export default CustomerDashboardPage;
