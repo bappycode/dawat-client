@@ -12,7 +12,8 @@ const AuthButtons = () => (
     <Button asChild variant="outline">
       <Link href="/login">Login</Link>
     </Button>
-    <Button asChild>
+    {/* No room for both on a phone. The login page links to Register. */}
+    <Button asChild className="hidden sm:inline-flex">
       <Link href="/register">Register</Link>
     </Button>
   </div>
