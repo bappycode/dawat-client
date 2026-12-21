@@ -124,7 +124,8 @@
 }
 
 @utility heading-serif {
-  @apply font-serif italic bg-linear-90/srgb from-copper to-copper-light bg-clip-text text-transparent;
+  /* pr-1: the italic's last letter leans past its box, and the gradient would cut it off */
+  @apply pr-1 font-serif italic bg-linear-90/srgb from-copper to-copper-light bg-clip-text text-transparent;
 }
 
 /* The signature arch shape of the category tiles */
