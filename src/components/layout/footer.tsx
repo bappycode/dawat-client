@@ -44,8 +44,9 @@ export const Footer = () => {
 
           <FooterColumn title="Contact">
             <span className="text-ink-soft">Khulna, Bangladesh</span>
-            <span className="text-ink-soft">hello@dawatco.example</span>
-            <span className="text-ink-soft">+880 1XXX-XXXXXX</span>
+            <Link href="/contact" className="font-semibold text-ink transition-colors hover:text-emerald">
+              Send us a message
+            </Link>
           </FooterColumn>
 
           <FooterColumn title="Follow us">
