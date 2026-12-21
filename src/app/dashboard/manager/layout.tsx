@@ -16,6 +16,7 @@ const ManagerLayout = async ({ children }: { children: ReactNode }) => {
       user={{ name: user.name, email: user.email, image: user.image }}
       dashboardHref="/dashboard/manager"
       profileHref="/dashboard/manager/profile"
+      notifications
     >
       <QueryProvider>{children}</QueryProvider>
     </DashboardShell>

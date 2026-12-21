@@ -16,6 +16,7 @@ const CustomerLayout = async ({ children }: { children: ReactNode }) => {
       user={{ name: user.name, email: user.email, image: user.image }}
       dashboardHref="/dashboard/customer"
       profileHref="/dashboard/customer/profile"
+      notifications
     >
       <QueryProvider>{children}</QueryProvider>
     </DashboardShell>

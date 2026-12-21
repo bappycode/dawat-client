@@ -1,20 +1,23 @@
 import Link from "next/link";
 import { Logo } from "@/components/layout/logo";
 import { UserMenu } from "@/components/layout/user-menu";
+import { QueryProvider } from "@/components/providers/query-provider";
 import { Button } from "@/components/ui/button";
 import type { DashboardNavItem } from "@/lib/dashboard-nav";
 import { DashboardNav } from "./dashboard-nav";
+import { NotificationBell } from "./notification-bell";
 
 type DashboardHeaderProps = {
   user: { name: string; email: string; image?: string | null };
   dashboardHref: string;
   profileHref?: string;
   nav: DashboardNavItem[];
+  notifications?: boolean; // customers and managers get the bell
 };
 
 // The bar on top of every dashboard page.
 // Desktop: a greeting on the left (the menu is in the sidebar). Phone: the logo, and the menu as a row under it.
-export const DashboardHeader = ({ user, dashboardHref, profileHref, nav }: DashboardHeaderProps) => {
+export const DashboardHeader = ({ user, dashboardHref, profileHref, nav, notifications }: DashboardHeaderProps) => {
   const firstName = user.name.trim().split(" ")[0];
 
   return (
@@ -31,6 +34,11 @@ export const DashboardHeader = ({ user, dashboardHref, profileHref, nav }: Dashb
           <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
             <Link href="/">Back to website</Link>
           </Button>
+          {notifications && (
+            <QueryProvider>
+              <NotificationBell />
+            </QueryProvider>
+          )}
           <UserMenu
             name={user.name}
             email={user.email}

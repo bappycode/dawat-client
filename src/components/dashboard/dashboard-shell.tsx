@@ -11,12 +11,13 @@ type DashboardShellProps = {
   user: { name: string; email: string; image?: string | null };
   dashboardHref: string; // this dashboard's home
   profileHref?: string; // the admin has no profile page
+  notifications?: boolean; // show the bell
   children: ReactNode;
 };
 
 // The frame of every dashboard: sidebar (logo, menu, profile card), header bar and the page itself.
 // It is a server component. Only the menu inside it is a client component.
-export const DashboardShell = ({ nav, roleLabel, user, dashboardHref, profileHref, children }: DashboardShellProps) => (
+export const DashboardShell = ({ nav, roleLabel, user, dashboardHref, profileHref, notifications, children }: DashboardShellProps) => (
   <div className="flex min-h-dvh flex-col lg:flex-row">
     {/* Desktop sidebar. On phones the menu moves into the header instead. */}
     <aside
@@ -42,7 +43,13 @@ export const DashboardShell = ({ nav, roleLabel, user, dashboardHref, profileHre
     </aside>
 
     <div className="flex min-w-0 flex-1 flex-col">
-      <DashboardHeader user={user} dashboardHref={dashboardHref} profileHref={profileHref} nav={nav} />
+      <DashboardHeader
+        user={user}
+        dashboardHref={dashboardHref}
+        profileHref={profileHref}
+        nav={nav}
+        notifications={notifications}
+      />
       <main className="flex flex-1 flex-col gap-7 px-4 py-8 sm:px-6 lg:px-9">{children}</main>
     </div>
   </div>
