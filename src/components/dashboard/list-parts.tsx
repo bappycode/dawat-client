@@ -29,7 +29,7 @@ export const ListTabs = <T extends string>({
         onClick={() => onChange(tab.value)}
         className={cn(
           "min-h-11 shrink-0 cursor-pointer rounded-full border-[1.5px] border-sand-line bg-white px-4 text-sm font-semibold text-ink outline-none transition-colors hover:bg-mint focus-visible:ring-3 focus-visible:ring-ring/40",
-          value === tab.value && "btn-brand border-transparent hover:bg-transparent",
+          value === tab.value && "btn-brand border-transparent text-white hover:bg-transparent",
         )}
       >
         {tab.label}

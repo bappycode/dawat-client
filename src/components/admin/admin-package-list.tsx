@@ -27,7 +27,7 @@ export const AdminPackageList = () => {
 
   return (
     <section aria-label="Packages" className="space-y-5">
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
         <ListTabs
           tabs={statusTabs}
           value={status}

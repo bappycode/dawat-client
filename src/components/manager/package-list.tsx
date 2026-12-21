@@ -48,7 +48,7 @@ export const PackageList = () => {
 
   return (
     <section aria-label="Your packages" className="space-y-5">
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
         <div role="tablist" aria-label="Filter by status" className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
           {statusTabs.map((tab) => (
             <button
@@ -59,7 +59,7 @@ export const PackageList = () => {
               onClick={() => changeStatus(tab.value)}
               className={cn(
                 "min-h-11 shrink-0 cursor-pointer rounded-full border-[1.5px] border-sand-line bg-white px-4 text-sm font-semibold text-ink outline-none transition-colors hover:bg-mint focus-visible:ring-3 focus-visible:ring-ring/40",
-                status === tab.value && "btn-brand border-transparent hover:bg-transparent",
+                status === tab.value && "btn-brand border-transparent text-white hover:bg-transparent",
               )}
             >
               {tab.label}
