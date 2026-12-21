@@ -99,6 +99,12 @@
 }
 
 @layer base {
+  /* Smooth scrolling, unless the person asked their device for less motion */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
   * {
     @apply border-border outline-ring/50;
   }

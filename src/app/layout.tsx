@@ -24,6 +24,7 @@ const RootLayout = ({ children }: LayoutProps<"/">) => {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth" // tells Next.js not to animate the jump between pages
       className={`${figtree.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
