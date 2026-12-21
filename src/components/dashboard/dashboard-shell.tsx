@@ -10,7 +10,7 @@ type DashboardShellProps = {
   roleLabel: string; // for example "Catering manager"
   user: { name: string; email: string; image?: string | null };
   dashboardHref: string; // this dashboard's home
-  profileHref: string;
+  profileHref?: string; // the admin has no profile page
   children: ReactNode;
 };
 

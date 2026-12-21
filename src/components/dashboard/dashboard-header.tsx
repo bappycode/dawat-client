@@ -8,7 +8,7 @@ import { DashboardNav } from "./dashboard-nav";
 type DashboardHeaderProps = {
   user: { name: string; email: string; image?: string | null };
   dashboardHref: string;
-  profileHref: string;
+  profileHref?: string;
   nav: DashboardNavItem[];
 };
 

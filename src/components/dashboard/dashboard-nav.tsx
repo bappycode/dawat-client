@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarCheck, CreditCard, LayoutDashboard, type LucideIcon, Package, UserRound } from "lucide-react";
+import { CalendarCheck, CreditCard, LayoutDashboard, type LucideIcon, Package, Tags, UserRound, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
@@ -13,6 +13,8 @@ const icons: Record<DashboardIcon, LucideIcon> = {
   bookings: CalendarCheck,
   payments: CreditCard,
   profile: UserRound,
+  users: Users,
+  categories: Tags,
 };
 
 const isActive = (pathname: string, item: DashboardNavItem) =>
@@ -46,7 +48,7 @@ export const DashboardNav = ({ items, className }: DashboardNavProps) => {
             aria-current={active ? "page" : undefined}
             className={cn(
               "flex min-h-11 shrink-0 items-center gap-3 rounded-full px-4 text-[14.5px] font-medium whitespace-nowrap text-ink outline-none transition-colors hover:bg-mint focus-visible:ring-3 focus-visible:ring-ring/40",
-              active && "btn-brand font-semibold hover:bg-transparent",
+              active && "btn-brand font-semibold text-white hover:bg-transparent",
             )}
           >
             <Icon className="size-5" aria-hidden="true" />
