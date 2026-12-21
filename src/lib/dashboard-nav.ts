@@ -25,6 +25,7 @@ export const adminNav: DashboardNavItem[] = [
   { label: "Managers", href: "/dashboard/admin/managers", icon: "users" },
   { label: "Customers", href: "/dashboard/admin/customers", icon: "profile" },
   { label: "Packages", href: "/dashboard/admin/packages", icon: "packages" },
+  { label: "Categories", href: "/dashboard/admin/categories", icon: "categories" },
 ];
 
 export const customerNav: DashboardNavItem[] = [
