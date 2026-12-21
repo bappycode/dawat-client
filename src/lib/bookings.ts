@@ -104,7 +104,14 @@ export const bookingTabs = [
   })),
 ] as const;
 
-export type BookingTab = (typeof bookingTabs)[number]["value"];
+// "upcoming" is not a status either: it means accepted and not yet completed
+export type BookingTab = (typeof bookingTabs)[number]["value"] | "upcoming";
+
+// The tabs of the manager's events page
+export const eventTabs: { value: BookingTab; label: string }[] = [
+  { value: "upcoming", label: "All upcoming" },
+  ...(["confirmed", "preparation", "in_progress", "completed"] as const).map((status) => ({ value: status, label: statusLabels[status] })),
+];
 
 export const eventTypeLabel = (type: EventType) => eventTypes.find((item) => item.value === type)?.label ?? type;
 
