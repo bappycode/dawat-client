@@ -19,8 +19,12 @@ export const managerNav: DashboardNavItem[] = [
   { label: "Profile", href: "/dashboard/manager/profile", icon: "profile" },
 ];
 
-// The admin has no profile page. Managers, customers, packages and the rest are added as their pages are built.
-export const adminNav: DashboardNavItem[] = [{ label: "Overview", href: "/dashboard/admin", icon: "overview", exact: true }];
+// The admin has no profile page
+export const adminNav: DashboardNavItem[] = [
+  { label: "Overview", href: "/dashboard/admin", icon: "overview", exact: true },
+  { label: "Managers", href: "/dashboard/admin/managers", icon: "users" },
+  { label: "Customers", href: "/dashboard/admin/customers", icon: "profile" },
+];
 
 export const customerNav: DashboardNavItem[] = [
   { label: "Overview", href: "/dashboard/customer", icon: "overview", exact: true },

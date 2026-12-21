@@ -1,9 +1,11 @@
 "use client";
 
+import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
-// The small pieces every dashboard list shares (bookings, payments): tabs, loading, error and paging.
+// The small pieces the dashboard lists share: tabs, search, loading, empty, error and paging.
 
 type Tab<T extends string> = { value: T; label: string };
 
@@ -78,3 +80,19 @@ export const ListPagination = ({ page, totalPages, total, noun, onPageChange }: 
       </Button>
     </nav>
   );
+
+// The search box beside the tabs
+export const ListSearch = ({ value, onChange, label }: { value: string; onChange: (value: string) => void; label: string }) => (
+  <div className="relative md:w-72">
+    <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+    <Input type="search" value={value} onChange={(event) => onChange(event.target.value)} placeholder={label} aria-label={label} className="pl-10" />
+  </div>
+);
+
+// Shown instead of the rows when there is nothing to list
+export const ListEmpty = ({ title, text }: { title: string; text: string }) => (
+  <div className="rounded-card border border-dashed border-sand-line bg-white p-10 text-center">
+    <p className="font-bold text-ink">{title}</p>
+    <p className="mt-1 text-sm text-ink-soft">{text}</p>
+  </div>
+);
