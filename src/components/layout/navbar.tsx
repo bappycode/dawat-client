@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { dashboardPathFor } from "@/lib/roles";
 import { getSession } from "@/lib/session";
 import { Logo } from "./logo";
+import { MobileNav } from "./mobile-nav";
 import { NavLinks } from "./nav-links";
 import { UserMenu } from "./user-menu";
 
@@ -12,7 +13,7 @@ const AuthButtons = () => (
     <Button asChild variant="outline">
       <Link href="/login">Login</Link>
     </Button>
-    {/* No room for both on a phone. The login page links to Register. */}
+    {/* No room for both on a phone, so Register is in the menu there */}
     <Button asChild className="hidden sm:inline-flex">
       <Link href="/register">Register</Link>
     </Button>
@@ -29,16 +30,19 @@ export const Navbar = async () => {
         <Logo />
         <NavLinks />
 
-        {session ? (
-          <UserMenu
-            name={session.user.name}
-            email={session.user.email}
-            image={session.user.image}
-            dashboardHref={dashboardPathFor(session.user.role)}
-          />
-        ) : (
-          <AuthButtons />
-        )}
+        <div className="flex items-center gap-2">
+          {session ? (
+            <UserMenu
+              name={session.user.name}
+              email={session.user.email}
+              image={session.user.image}
+              dashboardHref={dashboardPathFor(session.user.role)}
+            />
+          ) : (
+            <AuthButtons />
+          )}
+          <MobileNav signedIn={Boolean(session)} />
+        </div>
       </div>
     </header>
   );
