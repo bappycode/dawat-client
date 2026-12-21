@@ -5,7 +5,7 @@ export type TransactionStatus = "pending" | "paid" | "failed" | "refunded";
 
 export type PaymentListMeta = { total: number; page: number; limit: number; totalPages: number };
 
-// One row of the payments history. A customer also gets businessName, a manager gets customerName.
+// One row of the payments history. A customer also gets businessName, a manager gets customerName, an admin both.
 export type PaymentListItem = {
   id: string;
   transactionId: string;
@@ -57,7 +57,7 @@ export const confirmPayment = (sessionId: string) =>
     body: JSON.stringify({ sessionId }),
   });
 
-// The signed-in person's payments (the API only returns their own). Client components only.
+// The signed-in person's payments (the API returns their own, or all of them to an admin). Client components only.
 export const fetchMyPayments = ({ status, page }: { status: PaymentTab; page: number }) => {
   const params = new URLSearchParams({ status, page: String(page), limit: String(paymentsPerPage) });
   return authFetchWithMeta<PaymentListItem[], PaymentListMeta>(`/payments?${params}`);

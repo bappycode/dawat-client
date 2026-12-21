@@ -9,12 +9,12 @@ import { type BookingTab, bookingTabs, fetchMyBookings, managerBookingTabs } fro
 import { cn } from "@/lib/utils";
 import { BookingRow } from "./booking-row";
 
-type BookingListProps = { role: "customer" | "manager" };
+type BookingListProps = { role: "customer" | "manager" | "admin" };
 
-// The bookings list for a customer or a manager: status tabs, rows and paging.
-// The API only ever sends the signed-in person's own bookings, so both roles share this component.
+// The bookings list of every dashboard: status tabs, rows and paging.
+// The API decides what each role gets (own bookings, or all of them for an admin), so they share this component.
 export const BookingList = ({ role }: BookingListProps) => {
-  // A manager starts on "Pending" (the requests waiting for an answer), a customer on "All"
+  // A manager starts on "Pending" (the requests waiting for an answer), the others on "All"
   const tabs = role === "manager" ? managerBookingTabs : bookingTabs;
   const [status, setStatus] = useState<BookingTab>(tabs[0].value);
   const [page, setPage] = useState(1);
@@ -33,7 +33,7 @@ export const BookingList = ({ role }: BookingListProps) => {
   const items = data?.data ?? [];
   const meta = data?.meta;
   const isFiltered = status !== "all";
-  const detailsPath = `/dashboard/${role}/bookings`;
+  const detailsPath = role === "admin" ? undefined : `/dashboard/${role}/bookings`; // no admin detail page yet
 
   return (
     <section aria-label="Bookings" className="space-y-5">
@@ -51,7 +51,9 @@ export const BookingList = ({ role }: BookingListProps) => {
               ? "Try another tab."
               : role === "customer"
                 ? "Pick a package and book your first event."
-                : "When a customer books one of your packages, it shows up here."}
+                : role === "manager"
+                  ? "When a customer books one of your packages, it shows up here."
+                  : "When a customer books a package, it shows up here."}
           </p>
           {!isFiltered && role === "customer" && (
             <Button asChild variant="action" className="mt-5">
@@ -62,7 +64,7 @@ export const BookingList = ({ role }: BookingListProps) => {
       ) : (
         <ul className={cn("space-y-3 transition-opacity", isFetching && "opacity-60")}>
           {items.map((item) => (
-            <BookingRow key={item.id} item={item} href={`${detailsPath}/${item.id}`} />
+            <BookingRow key={item.id} item={item} href={detailsPath && `${detailsPath}/${item.id}`} />
           ))}
         </ul>
       )}

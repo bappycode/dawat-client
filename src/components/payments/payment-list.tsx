@@ -7,10 +7,10 @@ import { fetchMyPayments, type PaymentTab, paymentTabs } from "@/lib/payments";
 import { cn } from "@/lib/utils";
 import { PaymentRow } from "./payment-row";
 
-type PaymentListProps = { role: "customer" | "manager" };
+type PaymentListProps = { role: "customer" | "manager" | "admin" };
 
-// The payments history for a customer or a manager: status tabs, rows and paging.
-// The API only ever sends the signed-in person's own payments, so both roles share this component.
+// The payments history of every dashboard: status tabs, rows and paging.
+// The API decides what each role gets (own payments, or all of them for an admin), so they share this component.
 export const PaymentList = ({ role }: PaymentListProps) => {
   const [status, setStatus] = useState<PaymentTab>("all");
   const [page, setPage] = useState(1);
@@ -52,7 +52,7 @@ export const PaymentList = ({ role }: PaymentListProps) => {
       ) : (
         <ul className={cn("space-y-3 transition-opacity", isFetching && "opacity-60")}>
           {items.map((item) => (
-            <PaymentRow key={item.id} item={item} href={`/dashboard/${role}/bookings/${item.bookingId}`} />
+            <PaymentRow key={item.id} item={item} href={role === "admin" ? undefined : `/dashboard/${role}/bookings/${item.bookingId}`} />
           ))}
         </ul>
       )}

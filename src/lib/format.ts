@@ -17,3 +17,8 @@ export const formatDateTime = (iso: string) =>
     hour12: true,
     timeZone: "Asia/Dhaka",
   });
+
+// Who a booking or payment is between. A customer gets only the business, a manager only the customer,
+// an admin gets both.
+export const partiesLine = ({ businessName, customerName }: { businessName?: string; customerName?: string }) =>
+  businessName && customerName ? `${businessName} · for ${customerName}` : (businessName ?? customerName);

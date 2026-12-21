@@ -46,7 +46,7 @@ export type PaymentStatus = "unpaid" | "pending" | "paid" | "failed" | "refunded
 
 export type BookingListMeta = { total: number; page: number; limit: number; totalPages: number };
 
-// One row of a bookings list. A customer also gets businessName, a manager gets customerName.
+// One row of a bookings list. A customer also gets businessName, a manager gets customerName, an admin both.
 export type BookingListItem = {
   id: string;
   packageId: string;
@@ -110,7 +110,7 @@ export const eventTypeLabel = (type: EventType) => eventTypes.find((item) => ite
 
 export const bookingsPerPage = 10;
 
-// The signed-in person's bookings (the API only returns their own). Client components only.
+// The signed-in person's bookings (the API returns their own, or all of them to an admin). Client components only.
 export const fetchMyBookings = ({ status, page }: { status: BookingTab; page: number }) => {
   const params = new URLSearchParams({ status, page: String(page), limit: String(bookingsPerPage) });
   return authFetchWithMeta<BookingListItem[], BookingListMeta>(`/bookings?${params}`);
