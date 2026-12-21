@@ -14,6 +14,7 @@ Customers find a catering package, book it for an event and pay after the event.
 **Visitors**
 - Browse packages with search, category and price filters, sorting and pagination.
 - See a package's photos, full menu, caterer and reviews.
+- About page, and a contact form.
 - Ask **Dawat Assistant**, an AI helper that suggests real packages and answers booking and payment questions.
 
 **Accounts**
