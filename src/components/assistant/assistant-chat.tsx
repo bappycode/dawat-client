@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { type ChatMessage, maxQuestionLength } from "@/lib/assistant";
+import { AssistantPackageCard } from "./assistant-package-card";
 
 const suggestions = ["Food for a wedding with 100 guests", "Something under ৳500 per person", "How do booking and payment work?"];
 
@@ -54,9 +55,10 @@ export const AssistantChat = ({ messages, isWaiting, error, onSend, onRetry }: A
         )}
 
         {messages.map((message, index) => (
-          <p key={index} className={message.role === "user" ? userBubble : assistantBubble}>
-            {message.text}
-          </p>
+          <div key={index} className="space-y-2">
+            <p className={message.role === "user" ? userBubble : assistantBubble}>{message.text}</p>
+            {message.packages?.map((item) => <AssistantPackageCard key={item.id} item={item} />)}
+          </div>
         ))}
 
         {isWaiting && (
