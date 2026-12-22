@@ -4,7 +4,7 @@ import type { BookingListItem, BookingStatus } from "@/lib/bookings";
 export type Overview = {
   bookings: { total: number; byStatus: Partial<Record<BookingStatus, number>> };
   awaitingPayment: number;
-  money: { total: number; months: { month: string; total: number }[] }; // paid transactions only
+  money: { total: number; count: number; months: { month: string; total: number }[] }; // paid transactions only
   packages?: { total: number; published: number };
   popularPackages?: { name: string; count: number }[];
   people?: { customers: number; managers: number };
