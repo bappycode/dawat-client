@@ -58,7 +58,7 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Better Auth, Mong
 | `sonner`, `next-themes` | Toast messages |
 | `tw-animate-css` | Small animations |
 
-Development: `typescript`, `tailwindcss`, `@tailwindcss/turbopack`, `eslint`, `eslint-config-next`, `tsx`, `@types/node`, `@types/react`, `@types/react-dom`.
+Development: `typescript`, `tailwindcss`, `@tailwindcss/turbopack`, `eslint`, `eslint-config-next`, `@types/node`, `@types/react`, `@types/react-dom`.
 
 ## How sign-in works
 
@@ -67,22 +67,20 @@ Development: `typescript`, `tailwindcss`, `@tailwindcss/turbopack`, `eslint`, `e
 3. The API checks the JWT, then reads the user's role and status from the database.
 4. Dashboard pages check the role on the server.
 
-## Run it locally
+## To test the features
+Open the live website and sign in with one of these accounts.
 
-You need Node.js 24, a MongoDB database and the [API](https://github.com/bappycode/dawat-server).
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@gmail.com | Admin000 |
+| Manager | manager@gmail.com | Manager000 |
+| Customer | customer@gmail.com | Customer000 |
 
-1. `npm install`
-2. Copy `.env.example` to `.env.local` and fill it in.
-3. `npm run dev` (the website starts on http://localhost:3000)
-
-Create the first accounts (set the `ADMIN_*` and `MANAGER_*` values in `.env.local` first):
-
-```bash
-npm run seed:admin
-npm run seed:manager
-```
-
-## Test a payment
+A good way to try the whole flow:
+1. As the **customer**, open a package, send a booking request and watch the notification.
+2. As the **manager**, accept it and move it through preparation, in progress and completed.
+3. As the **customer** again, pay for the completed booking, then leave a review.
+4. As the **admin**, look at the bookings, transactions and the numbers on the overview.
 
 Payments use Stripe **test mode**, so no real money moves. On Stripe's page use card `4242 4242 4242 4242`, any future date and any CVC.
 
@@ -95,7 +93,6 @@ Payments use Stripe **test mode**, so no real money moves. On Stripe's page use 
 | `MONGODB_URI` | MongoDB connection string (same database as the API) |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google sign-in |
 | `IMGBB_API_KEY` | Photo uploads (server only) |
-| `ADMIN_*`, `MANAGER_*` | Used only by the seed scripts |
 
 Secrets live only in `.env.local` and in the host's settings. They are never committed.
 
@@ -106,4 +103,3 @@ Secrets live only in `.env.local` and in the host's settings. They are never com
 | `npm run dev` | Development server |
 | `npm run build` / `npm start` | Production build and run |
 | `npm run lint` | Lint |
-| `npm run seed:admin` / `npm run seed:manager` | Create those accounts |
