@@ -6,9 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "seed:admin": "tsx --env-file=.env.local scripts/seed-admin.ts",
-    "seed:manager": "tsx --env-file=.env.local scripts/seed-manager.ts"
+    "lint": "eslint"
   },
   "dependencies": {
     "@better-auth/mongo-adapter": "^1.7.30",
@@ -40,7 +38,6 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "tailwindcss": "4.3.3",
-    "tsx": "^4.23.16",
     "typescript": "^5"
   }
 }
