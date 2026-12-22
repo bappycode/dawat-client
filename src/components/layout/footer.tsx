@@ -6,8 +6,8 @@ import { Wordmark } from "./logo";
 import { NewsletterForm } from "./newsletter-form";
 
 const socialLinks = [
-  { label: "X", href: "#", Icon: FaXTwitter },
-  { label: "Facebook", href: "#", Icon: FaFacebookF },
+  { label: "X", href: "https://x.com/Khairul1473", Icon: FaXTwitter },
+  { label: "Facebook", href: "https://facebook.com/khairul.islam.bappy.498687", Icon: FaFacebookF },
 ];
 
 const FooterColumn = ({ title, children }: { title: string; children: ReactNode }) => (
@@ -55,6 +55,8 @@ export const Footer = () => {
                 <a
                   key={label}
                   href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={label}
                   className="flex size-10 items-center justify-center rounded-full bg-white text-ink transition-colors hover:text-emerald"
                 >
