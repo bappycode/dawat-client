@@ -31,10 +31,9 @@ export const adminNav: DashboardNavItem[] = [
   { label: "Transactions", href: "/dashboard/admin/transactions", icon: "payments" },
 ];
 
-// "Packages" opens the public catalog: a customer browses the same packages as a visitor, so there is no second page to keep
 export const customerNav: DashboardNavItem[] = [
   { label: "Overview", href: "/dashboard/customer", icon: "overview", exact: true },
-  { label: "Packages", href: "/packages", icon: "packages" },
+  { label: "Packages", href: "/dashboard/customer/packages", icon: "packages" },
   { label: "Bookings", href: "/dashboard/customer/bookings", icon: "bookings" },
   { label: "Payments", href: "/dashboard/customer/payments", icon: "payments" },
   { label: "Profile", href: "/dashboard/customer/profile", icon: "profile" },

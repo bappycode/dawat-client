@@ -19,10 +19,12 @@ const pageNumbersToShow = (current: number, total: number) => {
 };
 
 // Plain links (a server component, no JavaScript needed). Every link keeps the current filters.
-export const Pagination = ({ query, totalPages }: { query: PackageQuery; totalPages: number }) => {
+type PaginationProps = { query: PackageQuery; totalPages: number; basePath: string }; // basePath: the page the links go to
+
+export const Pagination = ({ query, totalPages, basePath }: PaginationProps) => {
   if (totalPages <= 1) return null;
 
-  const hrefFor = (page: number) => `/packages${toQueryString(query, { page })}`;
+  const hrefFor = (page: number) => `${basePath}${toQueryString(query, { page })}`;
   const arrowClass = buttonVariants({ variant: "outline", size: "sm" });
   const disabledClass = `${arrowClass} pointer-events-none opacity-50`;
 

@@ -41,7 +41,7 @@ export const PackageCard = ({ item }: { item: PackageListItem }) => (
         </div>
         {/* Not a second link: the whole card is already one */}
         <span className="flex items-center gap-1 rounded-full bg-emerald px-3.5 py-1.5 text-[13px] font-semibold text-white transition-colors group-hover:bg-emerald-light">
-          View <ArrowUpRight className="size-3.5" aria-hidden="true" />
+          View details <ArrowUpRight className="size-3.5" aria-hidden="true" />
         </span>
       </div>
       <p className="border-t border-line pt-3 text-xs text-muted-foreground">by {item.business.name}</p>
