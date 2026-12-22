@@ -39,5 +39,9 @@ export const fetchUsers = ({ role, status, search, page }: UsersQuery) => {
 export const changeUserStatus = (id: string, status: UserStatus) =>
   authFetch<AdminUser>(`/users/${id}/status`, { method: "PATCH", body: JSON.stringify({ status }) });
 
+// Promotes a customer from the list to a catering manager or an admin
+export const changeUserRole = (id: string, role: "manager" | "admin") =>
+  authFetch<AdminUser>(`/users/${id}/role`, { method: "PATCH", body: JSON.stringify({ role }) });
+
 // Turns the customer who has this email into a catering manager
 export const addManager = (email: string) => authFetch<AdminUser>("/users/managers", { method: "POST", body: JSON.stringify({ email }) });

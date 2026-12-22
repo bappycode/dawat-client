@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { type AdminUser, changeUserStatus, type UserStatus } from "@/lib/admin-users";
 import { cn } from "@/lib/utils";
+import { PromoteButtons } from "./promote-buttons";
 
 const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? "" : "s"}`;
 
@@ -52,6 +53,7 @@ export const UserRow = ({ user }: { user: AdminUser }) => {
         {isSuspended ? "Suspended" : "Active"}
       </span>
 
+      {user.role === "customer" && <PromoteButtons user={user} />}
       <ConfirmDialog
         trigger={
           <Button variant="outline" size="sm" className={cn("max-md:h-11", !isSuspended && "text-danger hover:text-danger")} disabled={mutation.isPending}>
