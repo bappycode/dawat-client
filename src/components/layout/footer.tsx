@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { FaFacebookF, FaXTwitter } from "react-icons/fa6";
 import { navLinks } from "@/lib/nav-links";
+import { ContactDetails } from "./contact-details";
 import { Wordmark } from "./logo";
 import { NewsletterForm } from "./newsletter-form";
 
@@ -43,7 +44,7 @@ export const Footer = () => {
           </FooterColumn>
 
           <FooterColumn title="Contact">
-            <span className="text-ink-soft">Khulna, Bangladesh</span>
+            <ContactDetails />
             <Link href="/contact" className="font-semibold text-ink transition-colors hover:text-emerald">
               Send us a message
             </Link>

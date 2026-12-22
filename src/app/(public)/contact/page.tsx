@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact/contact-form";
 import { PageHeading } from "@/components/dashboard/page-heading";
+import { ContactDetails } from "@/components/layout/contact-details";
 
 export const metadata: Metadata = { title: "Contact | Dawat Co", description: "Send the Dawat Co team a message." };
 
@@ -11,7 +12,10 @@ const ContactPage = () => (
       <div className="rounded-card bg-sand p-5 text-ink-soft">
         <p className="font-bold text-ink">Planning an event?</p>
         <p className="mt-1">Ask Dawat Assistant for package ideas, or send a booking request from a package page.</p>
-        <p className="mt-3">Khulna, Bangladesh</p>
+      </div>
+      <div className="rounded-card bg-sand p-5">
+        <p className="mb-3 font-bold text-ink">Reach us directly</p>
+        <ContactDetails />
       </div>
     </div>
     <ContactForm />
