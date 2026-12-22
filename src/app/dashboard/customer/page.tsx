@@ -15,6 +15,7 @@ export const metadata: Metadata = { title: "My dashboard | Dawat Co" };
 const CustomerDashboardPage = async () => {
   await requireRole("customer");
   const [{ bookings, awaitingPayment, money }, recent] = await getDashboardData();
+  const byStatus = bookings.byStatus;
 
   return (
     <>
@@ -31,7 +32,14 @@ const CustomerDashboardPage = async () => {
 
       <StatCards
         stats={[
-          { label: "My bookings", value: bookings.total, note: `${bookings.byStatus.pending ?? 0} waiting for a reply` },
+          { label: "Total bookings", value: bookings.total, note: "Everything you have booked" },
+          { label: "Pending requests", value: byStatus.pending ?? 0, note: "Waiting for a reply" },
+          {
+            label: "Confirmed bookings",
+            value: (byStatus.confirmed ?? 0) + (byStatus.preparation ?? 0) + (byStatus.in_progress ?? 0),
+            note: "Accepted, not finished yet",
+          },
+          { label: "Completed events", value: byStatus.completed ?? 0, note: "Delivered successfully" },
           { label: "To pay", value: awaitingPayment, note: "Completed events not paid yet", highlight: awaitingPayment > 0 },
           { label: "Total paid", value: formatTaka(money.total), note: "All successful payments" },
         ]}
