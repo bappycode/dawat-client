@@ -1,8 +1,8 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Reveal } from "@/components/marketing/reveal";
 import { SectionTitle } from "@/components/marketing/section-title";
 import { PackageCard } from "@/components/packages/package-card";
-import { Button } from "@/components/ui/button";
 import { getFeaturedPackages } from "@/lib/home";
 
 export const FeaturedPackages = async () => {
@@ -11,10 +11,13 @@ export const FeaturedPackages = async () => {
   return (
     <Reveal className="mx-auto w-full max-w-6xl px-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <SectionTitle title="Packages" accent="guests love" />
-        <Button asChild variant="outline">
-          <Link href="/packages">See all packages</Link>
-        </Button>
+        <SectionTitle eyebrow="Featured" title="Packages" accent="guests love" />
+        <Link
+          href="/packages"
+          className="flex items-center gap-1 font-semibold text-ink underline decoration-saffron decoration-2 underline-offset-8 transition-colors hover:text-emerald"
+        >
+          See all packages <ArrowUpRight className="size-4" aria-hidden="true" />
+        </Link>
       </div>
 
       {packages?.length ? (

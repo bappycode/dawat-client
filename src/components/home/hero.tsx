@@ -1,18 +1,30 @@
-import { Check } from "lucide-react";
+import { HandCoins, ReceiptText } from "lucide-react";
 import Link from "next/link";
 import { PackageCover } from "@/components/packages/package-cover";
 import { Button } from "@/components/ui/button";
 import { getFeaturedPackages } from "@/lib/home";
 import { HeroEstimate } from "./hero-estimate";
 
-const promises = ["Fixed price per person", "Pay after the event", "Reviews from real bookings"];
+// A small label floating over the photo
+const Chip = ({ icon: Icon, text, className }: { icon: typeof HandCoins; text: string; className: string }) => (
+  <p
+    className={`absolute z-10 flex items-center gap-2 rounded-2xl bg-white px-3.5 py-2 text-[13px] font-semibold text-ink shadow-lg shadow-sand-line/50 ${className}`}
+  >
+    <span className="flex size-7 items-center justify-center rounded-full bg-mint text-emerald">
+      <Icon className="size-4" aria-hidden="true" />
+    </span>
+    {text}
+  </p>
+);
 
 // The photo and price card come from the first featured package
 const HeroPackage = async () => {
   const item = (await getFeaturedPackages())?.[0];
 
   return (
-    <div className="mx-auto w-full max-w-md">
+    <div className="relative mx-auto w-full max-w-md">
+      <Chip icon={HandCoins} text="Pay after the event" className="top-20 left-2 sm:-left-6" />
+      <Chip icon={ReceiptText} text="Price shown before you book" className="top-44 right-2 sm:-right-6" />
       <PackageCover
         src={item?.coverImage ?? undefined}
         alt={item?.name ?? ""}
@@ -49,16 +61,6 @@ export const Hero = () => (
             <Link href="/contact">Become a catering partner</Link>
           </Button>
         </div>
-        <ul className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-ink-soft">
-          {promises.map((promise) => (
-            <li key={promise} className="flex items-center gap-2">
-              <span className="flex size-5 items-center justify-center rounded-full bg-emerald text-white">
-                <Check className="size-3" />
-              </span>
-              {promise}
-            </li>
-          ))}
-        </ul>
       </div>
       <HeroPackage />
     </div>

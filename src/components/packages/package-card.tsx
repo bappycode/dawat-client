@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { formatTaka } from "@/lib/format";
@@ -31,11 +32,17 @@ export const PackageCard = ({ item }: { item: PackageListItem }) => (
 
       {/* mt-auto pushes this to the bottom, so every card ends at the same height */}
       <div className="mt-auto flex items-end justify-between gap-3 pt-3">
-        <p>
-          <span className="heading-sans text-xl">{formatTaka(item.pricePerPerson)}</span>
-          <span className="text-sm text-muted-foreground"> / person</span>
-        </p>
-        <p className="text-right text-xs text-muted-foreground">Min {item.minGuests} guests</p>
+        <div>
+          <p>
+            <span className="heading-sans text-xl">{formatTaka(item.pricePerPerson)}</span>
+            <span className="text-sm text-muted-foreground"> / person</span>
+          </p>
+          <p className="text-xs text-muted-foreground">Min {item.minGuests} guests</p>
+        </div>
+        {/* Not a second link: the whole card is already one */}
+        <span className="flex items-center gap-1 rounded-full bg-emerald px-3.5 py-1.5 text-[13px] font-semibold text-white transition-colors group-hover:bg-emerald-light">
+          View <ArrowUpRight className="size-3.5" aria-hidden="true" />
+        </span>
       </div>
       <p className="border-t border-line pt-3 text-xs text-muted-foreground">by {item.business.name}</p>
     </div>

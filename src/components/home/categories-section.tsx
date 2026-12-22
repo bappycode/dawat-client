@@ -12,7 +12,7 @@ export const CategoriesSection = async () => {
 
   return (
     <Reveal className="mx-auto w-full max-w-6xl px-6">
-      <SectionTitle title="Whatever you are celebrating," accent="we have a table for it." />
+      <SectionTitle eyebrow="Popular categories" title="Whatever you are celebrating," accent="we have a table for it." />
       <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
         {categories.map((category, index) => (
           <li key={category.id}>

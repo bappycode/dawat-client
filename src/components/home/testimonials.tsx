@@ -9,7 +9,7 @@ export const Testimonials = async () => {
 
   return (
     <Reveal className="mx-auto w-full max-w-6xl px-6">
-      <SectionTitle title="What our" accent="guests say" />
+      <SectionTitle eyebrow="Testimonials" title="What our" accent="guests say" />
       {reviews?.length ? (
         <ul className="mt-6 grid gap-4 lg:grid-cols-3">
           {reviews.map((review) => (
