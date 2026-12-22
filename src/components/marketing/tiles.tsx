@@ -6,11 +6,11 @@ type TilesProps = {
 };
 
 // Each card gets its own soft colour, taken in turn from the palette
-const tints = ["bg-mint", "bg-saffron/25", "bg-emerald-light/20", "bg-copper-light/25"];
+const tints = ["bg-mint", "bg-saffron/25", "bg-emerald-light/20", "bg-copper-light/25", "bg-sand"];
 
-// A row of small text cards, used by the home and about pages
+// A row of small text cards, used by the home and about pages. Five cards share one row, four also do.
 export const Tiles = ({ items, numbered = false }: TilesProps) => (
-  <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+  <ul className={`mt-5 grid gap-4 sm:grid-cols-2 ${items.length === 5 ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}>
     {items.map(({ title, text, icon: Icon }, index) => (
       <li key={title} className={`rounded-card p-5 ${tints[index % tints.length]}`}>
         {numbered && <span className="heading-serif text-5xl">{index + 1}</span>}

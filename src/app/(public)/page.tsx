@@ -24,7 +24,7 @@ const HomePage = () => (
       <Tiles items={bookingSteps} numbered />
     </Reveal>
     <Reveal className="mx-auto w-full max-w-6xl px-6">
-      <SectionTitle eyebrow="Why Dawat Co" title="No more" accent="back and forth" />
+      <SectionTitle eyebrow="Our promise" title="Why choose" accent="Dawat Co" />
       <Tiles items={reasons} />
     </Reveal>
     <Testimonials />

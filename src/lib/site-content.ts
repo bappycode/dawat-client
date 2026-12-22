@@ -1,4 +1,4 @@
-import { Bell, HandCoins, LayoutDashboard, ReceiptText, ShieldCheck, Star, UtensilsCrossed, Workflow } from "lucide-react";
+import { CalendarX, CreditCard, HandCoins, LayoutDashboard, ReceiptText, ShieldCheck, SlidersHorizontal, Star, UtensilsCrossed } from "lucide-react";
 
 // Text shown on more than one public page (home and about)
 export const bookingSteps = [
@@ -8,17 +8,19 @@ export const bookingSteps = [
   { title: "Enjoy, then pay", text: "Pay by card after the event, then leave a review." },
 ];
 
+// "Why choose Dawat Co"
 export const reasons = [
-  { title: "Full menus", text: "You see every dish before you book.", icon: UtensilsCrossed },
-  { title: "Live progress", text: "Follow your event from confirmed to preparation to completed.", icon: Workflow },
-  { title: "Instant updates", text: "A bell tells you when the caterer replies or something changes.", icon: Bell },
-  { title: "One dashboard", text: "Bookings, payments and reviews, all in one place.", icon: LayoutDashboard },
+  { title: "Verified catering partners", text: "Caterers are added or approved by our admin. Nobody can make themselves one.", icon: ShieldCheck },
+  { title: "Flexible packages", text: "Weddings, birthdays, corporate and family events. Pick your guest count and see the price change.", icon: SlidersHorizontal },
+  { title: "Transparent pricing", text: "A fixed price per person. You see the total before you send a request.", icon: ReceiptText },
+  { title: "Easy booking management", text: "Follow every booking, update and payment from one dashboard.", icon: LayoutDashboard },
+  { title: "Secure online payments", text: "Pay by card on Stripe, and only after your event is completed.", icon: CreditCard },
 ];
 
 // The strip under the home page hero
 export const trustPoints = [
-  { title: "Fixed price per person", text: "The total is shown before you book.", icon: ReceiptText },
   { title: "Pay after the event", text: "No advance payment is taken.", icon: HandCoins },
-  { title: "Secure card payments", text: "Handled by Stripe. We never see your card.", icon: ShieldCheck },
+  { title: "Cancel while pending", text: "Change your mind before the caterer replies.", icon: CalendarX },
+  { title: "See every dish", text: "Full menus are shown before you book.", icon: UtensilsCrossed },
   { title: "Reviews from real bookings", text: "Only a paid booking can be reviewed.", icon: Star },
 ];
