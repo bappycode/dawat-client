@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { ApiError } from "@/lib/api-client";
 import { acceptBooking, type BookingStatus, moveBooking, nextSteps, rejectBooking } from "@/lib/bookings";
-import { RejectBookingDialog } from "./reject-booking-dialog";
+import { ReasonDialog, rejectCopy } from "./reason-dialog";
 
 type ManagerBookingActionsProps = { id: string; status: BookingStatus };
 
@@ -54,7 +54,7 @@ export const ManagerBookingActions = ({ id, status }: ManagerBookingActionsProps
         <Button variant="destructive" disabled={busy} onClick={() => setRejectOpen(true)} className="max-md:h-11">
           Reject
         </Button>
-        <RejectBookingDialog open={rejectOpen} onOpenChange={setRejectOpen} busy={busy} onSubmit={reject} />
+        <ReasonDialog copy={rejectCopy} open={rejectOpen} onOpenChange={setRejectOpen} busy={busy} onSubmit={reject} />
       </>
     );
   }

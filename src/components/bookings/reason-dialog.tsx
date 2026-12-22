@@ -8,17 +8,44 @@ import { Button } from "@/components/ui/button";
 const minLength = 3; // the same limits the API checks
 const maxLength = 500;
 
-type ReasonFormProps = { busy: boolean; onSubmit: (reason: string) => void };
+// The words of the window, so the same box can be used to reject and to cancel
+export type ReasonCopy = {
+  title: string;
+  description: string;
+  hint: string; // under the box: who reads the reason
+  keep: string; // the button that closes the window
+  submit: string;
+  busy: string; // the submit button while it is saving
+};
+
+export const rejectCopy: ReasonCopy = {
+  title: "Reject this booking?",
+  description: "Tell the customer why you cannot take this event. This cannot be undone.",
+  hint: "The customer will read this.",
+  keep: "Keep booking",
+  submit: "Reject booking",
+  busy: "Rejecting...",
+};
+
+export const adminCancelCopy: ReasonCopy = {
+  title: "Cancel this booking?",
+  description: "Use this for an inappropriate or fraudulent booking. The booking stops here and cannot be undone.",
+  hint: "The customer and the caterer can read this in the booking history.",
+  keep: "Keep booking",
+  submit: "Cancel booking",
+  busy: "Cancelling...",
+};
+
+type ReasonFormProps = { copy: ReasonCopy; busy: boolean; onSubmit: (reason: string) => void };
 
 // The reason box. It lives in its own component so it starts empty every time the dialog opens.
-const ReasonForm = ({ busy, onSubmit }: ReasonFormProps) => {
+const ReasonForm = ({ copy, busy, onSubmit }: ReasonFormProps) => {
   const [reason, setReason] = useState("");
   const [error, setError] = useState<string>();
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
     const clean = reason.trim();
-
     if (clean.length < minLength) {
       setError(`Please write a reason of at least ${minLength} characters.`);
       return;
@@ -30,9 +57,9 @@ const ReasonForm = ({ busy, onSubmit }: ReasonFormProps) => {
   return (
     <form onSubmit={submit} className="mt-5 space-y-5">
       <FormTextarea
-        id="reject-reason"
+        id="booking-reason"
         label="Reason"
-        hint="The customer will read this."
+        hint={copy.hint}
         rows={4}
         maxLength={maxLength}
         value={reason}
@@ -42,35 +69,35 @@ const ReasonForm = ({ busy, onSubmit }: ReasonFormProps) => {
       <div className="flex flex-wrap justify-end gap-3">
         <Dialog.Close asChild>
           <Button type="button" variant="outline">
-            Keep booking
+            {copy.keep}
           </Button>
         </Dialog.Close>
         <Button type="submit" variant="destructive" disabled={busy}>
-          {busy ? "Rejecting..." : "Reject booking"}
+          {busy ? copy.busy : copy.submit}
         </Button>
       </div>
     </form>
   );
 };
 
-type RejectBookingDialogProps = {
+type ReasonDialogProps = {
+  copy: ReasonCopy;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   busy: boolean;
   onSubmit: (reason: string) => void;
 };
 
-// The small window a manager uses to reject a booking. A reason is required, because the customer sees it.
-export const RejectBookingDialog = ({ open, onOpenChange, busy, onSubmit }: RejectBookingDialogProps) => (
+// A small window that asks for a reason before a booking is rejected (manager) or cancelled (admin).
+// A reason is required, because the other people on the booking read it.
+export const ReasonDialog = ({ copy, open, onOpenChange, busy, onSubmit }: ReasonDialogProps) => (
   <Dialog.Root open={open} onOpenChange={onOpenChange}>
     <Dialog.Portal>
       <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/40" />
       <Dialog.Content className="fixed top-1/2 left-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-panel bg-white p-6 shadow-lg outline-none sm:p-8">
-        <Dialog.Title className="heading-sans text-xl">Reject this booking?</Dialog.Title>
-        <Dialog.Description className="mt-2 text-sm text-ink-soft">
-          Tell the customer why you cannot take this event. This cannot be undone.
-        </Dialog.Description>
-        <ReasonForm busy={busy} onSubmit={onSubmit} />
+        <Dialog.Title className="heading-sans text-xl">{copy.title}</Dialog.Title>
+        <Dialog.Description className="mt-2 text-sm text-ink-soft">{copy.description}</Dialog.Description>
+        <ReasonForm copy={copy} busy={busy} onSubmit={onSubmit} />
       </Dialog.Content>
     </Dialog.Portal>
   </Dialog.Root>

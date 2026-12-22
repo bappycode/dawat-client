@@ -10,12 +10,12 @@ import { cn } from "@/lib/utils";
 import { BookingRow } from "./booking-row";
 
 type BookingListProps = {
-  role: "customer" | "manager" | "admin";
+  role: "customer" | "manager";
   view?: "bookings" | "events"; // "events": only the manager's accepted bookings
 };
 
-// The bookings list of every dashboard: status tabs, rows and paging.
-// The API decides what each role gets (own bookings, or all of them for an admin), so they share this component.
+// The bookings list of the customer and manager dashboards: status tabs, rows and paging.
+// The API only sends each person their own bookings. (The admin has its own list, with filters.)
 export const BookingList = ({ role, view = "bookings" }: BookingListProps) => {
   // A manager starts on "Pending" (the requests waiting for an answer), the others on "All"
   const isEvents = view === "events";
@@ -37,7 +37,7 @@ export const BookingList = ({ role, view = "bookings" }: BookingListProps) => {
   const items = data?.data ?? [];
   const meta = data?.meta;
   const isFiltered = status !== "all" && status !== "upcoming";
-  const detailsPath = role === "admin" ? undefined : `/dashboard/${role}/bookings`; // no admin detail page yet
+  const detailsPath = `/dashboard/${role}/bookings`;
 
   return (
     <section aria-label="Bookings" className="space-y-5">
@@ -57,9 +57,7 @@ export const BookingList = ({ role, view = "bookings" }: BookingListProps) => {
                 ? "Bookings you accept show up here."
               : role === "customer"
                 ? "Pick a package and book your first event."
-                : role === "manager"
-                  ? "When a customer books one of your packages, it shows up here."
-                  : "When a customer books a package, it shows up here."}
+                : "When a customer books one of your packages, it shows up here."}
           </p>
           {!isFiltered && role === "customer" && (
             <Button asChild variant="action" className="mt-5">
@@ -70,7 +68,7 @@ export const BookingList = ({ role, view = "bookings" }: BookingListProps) => {
       ) : (
         <ul className={cn("space-y-3 transition-opacity", isFetching && "opacity-60")}>
           {items.map((item) => (
-            <BookingRow key={item.id} item={item} href={detailsPath && `${detailsPath}/${item.id}`} />
+            <BookingRow key={item.id} item={item} href={`${detailsPath}/${item.id}`} />
           ))}
         </ul>
       )}

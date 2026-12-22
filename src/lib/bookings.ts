@@ -81,8 +81,8 @@ export type BookingDetails = BookingListItem & {
   statusHistory: { status: BookingStatus; at: string; note?: string }[];
   rejectionReason?: string;
   review: MyReview | null; // the customer's review, once written
-  customer?: { name: string; phone: string }; // managers only
-  business?: { name: string; phone?: string; address?: string }; // customers only
+  customer?: { name: string; phone: string }; // managers and admins
+  business?: { name: string; phone?: string; address?: string }; // customers and admins
 };
 
 export const statusLabels: Record<BookingStatus, string> = {
@@ -122,6 +122,43 @@ export const fetchMyBookings = ({ status, page }: { status: BookingTab; page: nu
   const params = new URLSearchParams({ status, page: String(page), limit: String(bookingsPerPage) });
   return authFetchWithMeta<BookingListItem[], BookingListMeta>(`/bookings?${params}`);
 };
+
+// ---------------------------------------------------------------------------
+// Admin: search, filters and cancelling a booking
+// ---------------------------------------------------------------------------
+export const paymentFilterOptions: { value: PaymentStatus | "all"; label: string }[] = [
+  { value: "all", label: "Any payment status" },
+  { value: "unpaid", label: "Unpaid" },
+  { value: "pending", label: "Payment pending" },
+  { value: "paid", label: "Paid" },
+  { value: "failed", label: "Payment failed" },
+  { value: "refunded", label: "Refunded" },
+];
+// Everything the admin's bookings page can filter by. Empty text means "no filter".
+export type AdminBookingFilters = {
+  status: BookingTab;
+  search: string; // the customer's name
+  manager: string; // a manager's user id
+  paymentStatus: PaymentStatus | "all";
+  eventFrom: string; // "2026-12-31"
+  eventTo: string;
+  page: number;
+};
+export const fetchAdminBookings = ({ status, search, manager, paymentStatus, eventFrom, eventTo, page }: AdminBookingFilters) => {
+  const params = new URLSearchParams({ status, page: String(page), limit: String(bookingsPerPage) });
+  const optional = { search, manager, eventFrom, eventTo, ...(paymentStatus !== "all" && { paymentStatus }) };
+  for (const [name, value] of Object.entries(optional)) {
+    if (value) {
+      params.set(name, value);
+    }
+  }
+  return authFetchWithMeta<BookingListItem[], BookingListMeta>(`/bookings?${params}`);
+};
+// Stops an inappropriate or fraudulent booking. The reason is kept in the booking's history.
+export const adminCancelBooking = (id: string, reason: string) =>
+  authFetch<BookingDetails>(`/bookings/${id}/admin-cancel`, { method: "PATCH", body: JSON.stringify({ reason }) });
+// A booking can be stopped by the admin until the event is completed
+export const adminCancellableStatuses: BookingStatus[] = ["pending", "confirmed", "preparation", "in_progress"];
 
 export const cancelMyBooking = (id: string) => authFetch<BookingDetails>(`/bookings/${id}/cancel`, { method: "PATCH" });
 

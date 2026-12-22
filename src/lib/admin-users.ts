@@ -26,10 +26,10 @@ export const userStatusTabs = [
 
 export type UserStatusTab = (typeof userStatusTabs)[number]["value"];
 
-type UsersQuery = { role: UserRole; status: UserStatusTab; search: string; page: number };
+type UsersQuery = { role: UserRole; status: UserStatusTab; search: string; page: number; limit?: number };
 
-export const fetchUsers = ({ role, status, search, page }: UsersQuery) => {
-  const params = new URLSearchParams({ role, status, page: String(page), limit: "10" });
+export const fetchUsers = ({ role, status, search, page, limit = 10 }: UsersQuery) => {
+  const params = new URLSearchParams({ role, status, page: String(page), limit: String(limit) });
   if (search) {
     params.set("search", search);
   }

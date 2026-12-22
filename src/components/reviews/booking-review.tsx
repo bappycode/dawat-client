@@ -2,7 +2,7 @@ import type { BookingDetails } from "@/lib/bookings";
 import { ReviewForm } from "./review-form";
 import { ReviewItem } from "./review-item";
 
-type BookingReviewProps = { booking: BookingDetails; viewer: "customer" | "manager" };
+type BookingReviewProps = { booking: BookingDetails; viewer: "customer" | "manager" | "admin" };
 
 // The review block of a booking page.
 // With a review: it is shown (to the customer and to the caterer).
