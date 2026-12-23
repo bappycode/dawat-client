@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { UserAvatar } from "@/components/layout/user-avatar";
@@ -54,6 +55,11 @@ export const UserRow = ({ user }: { user: AdminUser }) => {
       </span>
 
       {user.role === "customer" && <PromoteButtons user={user} />}
+      {user.role === "manager" && (
+        <Button asChild variant="outline" size="sm" className="max-md:h-11">
+          <Link href={`/dashboard/admin/managers/${user.id}`}>View details</Link>
+        </Button>
+      )}
       <ConfirmDialog
         trigger={
           <Button variant="outline" size="sm" className={cn("max-md:h-11", !isSuspended && "text-danger hover:text-danger")} disabled={mutation.isPending}>

@@ -52,7 +52,7 @@ export const PaymentList = ({ role }: PaymentListProps) => {
       ) : (
         <ul className={cn("space-y-3 transition-opacity", isFetching && "opacity-60")}>
           {items.map((item) => (
-            <PaymentRow key={item.id} item={item} href={role === "admin" ? undefined : `/dashboard/${role}/bookings/${item.bookingId}`} />
+            <PaymentRow key={item.id} item={item} href={role === "admin" ? `/dashboard/admin/transactions/${item.id}` : `/dashboard/${role}/bookings/${item.bookingId}`} />
           ))}
         </ul>
       )}

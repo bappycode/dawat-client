@@ -5,10 +5,14 @@ import type { ListMeta, ManagerPackageItem, MyPackagesQuery } from "@/lib/manage
 export type AdminPackageItem = ManagerPackageItem & { businessName: string; managerName: string };
 
 // The same address as the manager's list: the API sends an admin every manager's packages
-export const fetchAllPackages = ({ status, q, page }: MyPackagesQuery) => {
+// "manager" narrows the list to one manager's packages
+export const fetchAllPackages = ({ status, q, page, manager }: MyPackagesQuery & { manager?: string }) => {
   const params = new URLSearchParams({ status, page: String(page), limit: "10" });
   if (q) {
     params.set("q", q);
+  }
+  if (manager) {
+    params.set("manager", manager);
   }
   return authFetchWithMeta<AdminPackageItem[], ListMeta>(`/packages/manage/list?${params}`);
 };

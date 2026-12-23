@@ -1,21 +1,7 @@
-import type { ReactNode } from "react";
+import { DetailRow as Row, DetailSection as Section } from "@/components/dashboard/detail-section";
 import { PackageMenu } from "@/components/packages/package-menu";
 import { type BookingDetails, eventTypeLabel } from "@/lib/bookings";
 import { formatEventDate, formatTaka } from "@/lib/format";
-
-const Section = ({ title, children }: { title: string; children: ReactNode }) => (
-  <section className="rounded-panel border border-line bg-white p-6">
-    <h2 className="heading-sans mb-4 text-lg">{title}</h2>
-    {children}
-  </section>
-);
-
-const Row = ({ label, children }: { label: string; children: ReactNode }) => (
-  <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 py-2 first:pt-0 last:pb-0">
-    <dt className="text-ink-soft">{label}</dt>
-    <dd className="text-right font-medium text-ink">{children}</dd>
-  </div>
-);
 
 // The details of a booking, the same for customers and managers. Only the "who" block differs:
 // a customer sees the business, a manager sees the customer.

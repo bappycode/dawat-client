@@ -1,5 +1,5 @@
 import { authFetch, authFetchWithMeta } from "@/lib/auth-fetch";
-import type { PaymentStatus } from "@/lib/bookings";
+import type { BookingStatus, PaymentStatus } from "@/lib/bookings";
 
 export type TransactionStatus = "pending" | "paid" | "failed" | "refunded";
 
@@ -21,6 +21,16 @@ export type PaymentListItem = {
   createdAt: string;
   businessName?: string;
   customerName?: string;
+};
+
+// One transaction with everything, for the admin's details page
+export type PaymentDetails = PaymentListItem & {
+  customerEmail: string | null;
+  bookingStatus: BookingStatus | null;
+  bookingPaymentStatus: PaymentStatus | null;
+  gatewayRef: string | null;
+  paymentIntent: string | null;
+  updatedAt: string;
 };
 
 export const transactionStatusLabels: Record<TransactionStatus, string> = {
