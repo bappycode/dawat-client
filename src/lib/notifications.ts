@@ -2,7 +2,7 @@ import { authFetch, authFetchWithMeta } from "@/lib/auth-fetch";
 
 export type NotificationItem = {
   id: string;
-  type: "booking_request" | "booking_status" | "payment";
+  type: "booking_request" | "booking_status" | "booking_issue" | "payment";
   title: string;
   message: string;
   link: string; // the page on this site that it is about

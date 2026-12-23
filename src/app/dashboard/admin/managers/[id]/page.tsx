@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ManagerBookings } from "@/components/admin/manager-bookings";
 import { ManagerPackages } from "@/components/admin/manager-packages";
+import { UserBookings } from "@/components/admin/user-bookings";
 import { DetailRow, DetailSection } from "@/components/dashboard/detail-section";
 import { PageHeading } from "@/components/dashboard/page-heading";
 import { formatEventDate } from "@/lib/format";
-import { getManager } from "@/lib/managers-server";
+import { getManager } from "@/lib/admin-users-server";
 
 export const metadata: Metadata = { title: "Manager | Dawat Co" };
 
@@ -39,6 +40,11 @@ const AdminManagerPage = async ({ params }: PageProps<"/dashboard/admin/managers
         </DetailSection>
 
         <DetailSection title="Business">
+          {business.image && (
+            <div className="relative mb-4 aspect-[16/9] overflow-hidden rounded-card">
+              <Image src={business.image} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+            </div>
+          )}
           <dl className="divide-y divide-line text-sm">
             <DetailRow label="Name">{manager.businessName ?? "No business name"}</DetailRow>
             {business.phone && <DetailRow label="Phone">{business.phone}</DetailRow>}
@@ -55,7 +61,7 @@ const AdminManagerPage = async ({ params }: PageProps<"/dashboard/admin/managers
 
       <section className="space-y-4">
         <h2 className="heading-sans text-lg">Bookings</h2>
-        <ManagerBookings managerId={manager.id} />
+        <UserBookings userId={manager.id} role="manager" />
       </section>
     </>
   );

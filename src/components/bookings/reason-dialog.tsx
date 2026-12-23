@@ -16,6 +16,8 @@ export type ReasonCopy = {
   keep: string; // the button that closes the window
   submit: string;
   busy: string; // the submit button while it is saving
+  label?: string; // above the box, "Reason" when not given
+  tone?: "action"; // the submit button is red unless this says otherwise
 };
 
 export const rejectCopy: ReasonCopy = {
@@ -36,6 +38,28 @@ export const adminCancelCopy: ReasonCopy = {
   busy: "Cancelling...",
 };
 
+export const reportIssueCopy: ReasonCopy = {
+  title: "Report an issue",
+  description: "Tell the admin what went wrong with this booking.",
+  hint: "Only the admin reads this.",
+  keep: "Close",
+  submit: "Send report",
+  busy: "Sending...",
+  label: "What happened?",
+  tone: "action",
+};
+
+export const resolveIssueCopy: ReasonCopy = {
+  title: "Resolve this issue",
+  description: "Answer the customer. The issue is then marked as resolved.",
+  hint: "The customer will read this.",
+  keep: "Close",
+  submit: "Mark resolved",
+  busy: "Saving...",
+  label: "Reply",
+  tone: "action",
+};
+
 type ReasonFormProps = { copy: ReasonCopy; busy: boolean; onSubmit: (reason: string) => void };
 
 // The reason box. It lives in its own component so it starts empty every time the dialog opens.
@@ -47,7 +71,7 @@ const ReasonForm = ({ copy, busy, onSubmit }: ReasonFormProps) => {
     event.preventDefault();
     const clean = reason.trim();
     if (clean.length < minLength) {
-      setError(`Please write a reason of at least ${minLength} characters.`);
+      setError(`Please write at least ${minLength} characters.`);
       return;
     }
     setError(undefined);
@@ -58,7 +82,7 @@ const ReasonForm = ({ copy, busy, onSubmit }: ReasonFormProps) => {
     <form onSubmit={submit} className="mt-5 space-y-5">
       <FormTextarea
         id="booking-reason"
-        label="Reason"
+        label={copy.label ?? "Reason"}
         hint={copy.hint}
         rows={4}
         maxLength={maxLength}
@@ -72,7 +96,7 @@ const ReasonForm = ({ copy, busy, onSubmit }: ReasonFormProps) => {
             {copy.keep}
           </Button>
         </Dialog.Close>
-        <Button type="submit" variant="destructive" disabled={busy}>
+        <Button type="submit" variant={copy.tone ?? "destructive"} disabled={busy}>
           {busy ? copy.busy : copy.submit}
         </Button>
       </div>

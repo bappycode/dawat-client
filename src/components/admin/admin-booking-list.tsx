@@ -13,7 +13,7 @@ import { type AdminBookingFilters, bookingTabs, fetchAdminBookings, paymentFilte
 import { cn } from "@/lib/utils";
 
 // What the boxes hold at the start, and what "Clear filters" goes back to
-const noFilters: AdminBookingFilters = { status: "all", search: "", manager: "", paymentStatus: "all", eventFrom: "", eventTo: "", page: 1 };
+const noFilters: AdminBookingFilters = { status: "all", search: "", manager: "", paymentStatus: "all", issue: "all", eventFrom: "", eventTo: "", page: 1 };
 
 // The admin's list of every booking: status tabs, the filter boxes, rows and paging.
 // Each row opens the booking's details page.
@@ -73,6 +73,16 @@ export const AdminBookingList = () => {
               {option.label}
             </option>
           ))}
+        </FormSelect>
+        <FormSelect
+          id="booking-issue"
+          label="Reported issues"
+          value={filters.issue}
+          onChange={(event) => change({ issue: event.target.value as AdminBookingFilters["issue"] })}
+        >
+          <option value="all">All bookings</option>
+          <option value="open">Open issues</option>
+          <option value="resolved">Resolved issues</option>
         </FormSelect>
         <FormField
           id="booking-from"

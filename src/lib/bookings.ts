@@ -62,7 +62,10 @@ export type BookingListItem = {
   createdAt: string;
   businessName?: string;
   customerName?: string;
+  issueStatus?: IssueStatus | null; // not sent to a manager
 };
+
+export type IssueStatus = "open" | "resolved";
 
 // The whole booking, for the details page
 export type BookingDetails = BookingListItem & {
@@ -80,6 +83,7 @@ export type BookingDetails = BookingListItem & {
   };
   statusHistory: { status: BookingStatus; at: string; note?: string }[];
   rejectionReason?: string;
+  issue?: { message: string; reportedAt: string; status: IssueStatus; reply?: string; resolvedAt?: string };
   review: MyReview | null; // the customer's review, once written
   customer?: { name: string; phone: string }; // managers and admins
   business?: { name: string; phone?: string; address?: string }; // customers and admins
@@ -140,13 +144,15 @@ export type AdminBookingFilters = {
   search: string; // the customer's name
   manager: string; // a manager's user id
   paymentStatus: PaymentStatus | "all";
+  customer?: string; // a customer's user id (their details page)
+  issue: IssueStatus | "all";
   eventFrom: string; // "2026-12-31"
   eventTo: string;
   page: number;
 };
-export const fetchAdminBookings = ({ status, search, manager, paymentStatus, eventFrom, eventTo, page }: AdminBookingFilters) => {
+export const fetchAdminBookings = ({ status, search, manager, customer, paymentStatus, issue, eventFrom, eventTo, page }: AdminBookingFilters) => {
   const params = new URLSearchParams({ status, page: String(page), limit: String(bookingsPerPage) });
-  const optional = { search, manager, eventFrom, eventTo, ...(paymentStatus !== "all" && { paymentStatus }) };
+  const optional = { search, manager, customer, eventFrom, eventTo, ...(paymentStatus !== "all" && { paymentStatus }), ...(issue !== "all" && { issue }) };
   for (const [name, value] of Object.entries(optional)) {
     if (value) {
       params.set(name, value);
@@ -189,3 +195,10 @@ export const rejectBooking = (id: string, reason: string) =>
 
 export const moveBooking = (id: string, status: ProgressStatus) =>
   authFetch<BookingDetails>(`/bookings/${id}/progress`, { method: "PATCH", body: JSON.stringify({ status }) });
+
+// The customer reports a problem with a booking, the admin answers it
+export const reportBookingIssue = (id: string, message: string) =>
+  authFetch<BookingDetails>(`/bookings/${id}/issue`, { method: "POST", body: JSON.stringify({ message }) });
+
+export const resolveBookingIssue = (id: string, reply: string) =>
+  authFetch<BookingDetails>(`/bookings/${id}/issue/resolve`, { method: "PATCH", body: JSON.stringify({ reply }) });

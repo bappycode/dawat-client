@@ -5,6 +5,7 @@ import { BookingStatusCard } from "@/components/bookings/booking-status-card";
 import { BookingSummary } from "@/components/bookings/booking-summary";
 import { BookingReview } from "@/components/reviews/booking-review";
 import { CancelBookingButton } from "@/components/bookings/cancel-booking-button";
+import { ReportIssueButton } from "@/components/bookings/report-issue-button";
 import { PayButton } from "@/components/bookings/pay-button";
 import { PaymentReturn } from "@/components/bookings/payment-return";
 import { PageHeading } from "@/components/dashboard/page-heading";
@@ -46,6 +47,7 @@ const CustomerBookingPage = async ({ params, searchParams }: PageProps<"/dashboa
           {booking.awaitingPayment && (
             <PayButton bookingId={booking.id} amount={booking.totalAmount} paymentStatus={booking.paymentStatus} />
           )}
+          {booking.issue?.status !== "open" && <ReportIssueButton id={booking.id} />}
         </BookingStatusCard>
       </div>
     </>

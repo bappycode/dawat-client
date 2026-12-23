@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdminCancelBooking } from "@/components/admin/admin-cancel-booking";
+import { ResolveIssue } from "@/components/admin/resolve-issue";
 import { BookingStatusCard } from "@/components/bookings/booking-status-card";
 import { BookingSummary } from "@/components/bookings/booking-summary";
 import { PageHeading } from "@/components/dashboard/page-heading";
@@ -32,6 +33,7 @@ const AdminBookingPage = async ({ params }: PageProps<"/dashboard/admin/bookings
           <BookingReview booking={booking} viewer="admin" />
         </div>
         <BookingStatusCard booking={booking} viewer="admin">
+          {booking.issue?.status === "open" && <ResolveIssue id={booking.id} />}
           {adminCancellableStatuses.includes(booking.status) && <AdminCancelBooking id={booking.id} />}
         </BookingStatusCard>
       </div>

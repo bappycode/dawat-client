@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { BookingDetails } from "@/lib/bookings";
+import { BookingIssue } from "./booking-issue";
 import { BookingStatusBadge } from "./booking-status-badge";
 import { BookingTimeline } from "./booking-timeline";
 
@@ -36,6 +37,8 @@ export const BookingStatusCard = ({ booking, viewer, children }: BookingStatusCa
         <span className="font-semibold">Paid.</span> {viewer === "customer" ? "Thank you, this booking is paid in full." : "The customer has paid in full."}
       </p>
     )}
+
+    {booking.issue && <BookingIssue issue={booking.issue} />}
 
     <BookingTimeline history={booking.statusHistory} />
 
