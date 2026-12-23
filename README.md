@@ -27,16 +27,19 @@ Customers find a catering package, book it for an event and pay after the event.
 **Customers**
 - Book a package and see the total before confirming.
 - Follow the status, cancel while pending, pay by card on Stripe, see payment history, leave a review.
+- Report a problem with a booking and read the admin's reply.
 
 **Catering managers**
 - Business profile.
 - Create, edit, publish and delete packages with their menu and photos.
-- Accept or reject bookings, move them forward, see payments.
+- Accept or reject bookings, move them forward, see payments and open each transaction.
 
 **Admin**
-- Add managers, suspend or activate people.
-- Hide or restore packages, manage categories.
-- See every booking and transaction.
+- Add managers, promote customers, suspend or activate people.
+- Open a customer or a manager to see their details, packages and bookings.
+- Open, edit, hide or restore any package, and manage categories.
+- Search and filter every booking, cancel a suspicious one, and answer reported issues.
+- See every transaction and its details.
 
 ## Built with
 
