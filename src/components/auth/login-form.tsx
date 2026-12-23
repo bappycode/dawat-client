@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { FormField } from "@/components/forms/form-field";
 import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
 import { authClient } from "@/lib/auth-client";
 import { clearApiToken } from "@/lib/auth-token";
 import { dashboardPathFor } from "@/lib/roles";
@@ -54,6 +55,7 @@ export const LoginForm = ({ next }: { next: string | null }) => {
         {...register("password")}
       />
       <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
+        {isSubmitting && <Spinner />}
         {isSubmitting ? "Signing in..." : "Sign in"}
       </Button>
     </form>

@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { FormField } from "@/components/forms/form-field";
 import { PhotoPicker } from "@/components/forms/photo-picker";
 import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
 import { authClient } from "@/lib/auth-client";
 import { clearApiToken } from "@/lib/auth-token";
 import { dashboardPathFor } from "@/lib/roles";
@@ -92,6 +93,7 @@ export const RegisterForm = () => {
         onRemove={() => setPhoto(null)}
       />
       <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
+        {isSubmitting && <Spinner />}
         {isSubmitting ? "Creating account..." : "Create account"}
       </Button>
     </form>

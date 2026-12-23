@@ -7,6 +7,7 @@ import { X } from "lucide-react";
 import { Dialog } from "radix-ui";
 import { Button } from "@/components/ui/button";
 import { fetchMyPackage } from "@/lib/manager-packages";
+import { PageSpinner } from "@/components/ui/spinner";
 import type { CategoryItem } from "@/lib/packages";
 import { PackageForm } from "./package-form";
 
@@ -27,7 +28,7 @@ const EditBody = ({ id, categories, onClose }: EditBodyProps) => {
   });
 
   if (isPending) {
-    return <div aria-label="Loading package" className="h-64 animate-pulse rounded-card bg-white" />;
+    return <PageSpinner label="Loading package..." />;
   }
   if (error) {
     // The API says 404 for a package that is not yours, was deleted or never existed
