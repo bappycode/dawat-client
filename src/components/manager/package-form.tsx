@@ -2,6 +2,7 @@
 
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { FormField } from "@/components/forms/form-field";
@@ -53,6 +54,7 @@ export const PackageForm = ({ categories, existing, onSaved, onCancel }: Package
   // The old category may have been switched off by an admin since this package was saved
   const categoryGone = !!existing && !categories.some((category) => category.id === existing.categoryId);
   const queryClient = useQueryClient();
+  const router = useRouter();
 
   const form = useForm<PackageFormValues>({
     resolver: zodResolver(packageFormSchema),
@@ -95,7 +97,9 @@ export const PackageForm = ({ categories, existing, onSaved, onCancel }: Package
 
     toast.success(existing ? "Package saved" : status === "published" ? "Package published" : "Package saved as a draft");
     await queryClient.invalidateQueries({ queryKey: ["my-packages"] }); // the list must not show old data
+    await queryClient.invalidateQueries({ queryKey: ["admin-packages"] });
     onSaved();
+    router.refresh(); // the admin's details page is rendered on the server
   };
 
   return (

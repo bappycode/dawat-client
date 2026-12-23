@@ -43,12 +43,9 @@ export const AdminPackageRow = ({ item }: { item: AdminPackageItem }) => {
       <PackageStatusBadge status={item.status} />
 
       <div className="flex flex-wrap items-center gap-2">
-        {/* only a published package has a public page */}
-        {item.status === "published" && (
-          <Button asChild variant="ghost" size="sm" className="max-md:h-11">
-            <Link href={`/packages/${item.id}`}>View</Link>
-          </Button>
-        )}
+        <Button asChild variant="ghost" size="sm" className="max-md:h-11">
+          <Link href={`/dashboard/admin/packages/${item.id}`}>View details</Link>
+        </Button>
         <ConfirmDialog
           trigger={
             <Button variant="outline" size="sm" className={isHidden ? "max-md:h-11" : "text-danger hover:text-danger max-md:h-11"} disabled={mutation.isPending}>

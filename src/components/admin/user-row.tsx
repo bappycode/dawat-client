@@ -55,11 +55,9 @@ export const UserRow = ({ user }: { user: AdminUser }) => {
       </span>
 
       {user.role === "customer" && <PromoteButtons user={user} />}
-      {user.role === "manager" && (
-        <Button asChild variant="outline" size="sm" className="max-md:h-11">
-          <Link href={`/dashboard/admin/managers/${user.id}`}>View details</Link>
-        </Button>
-      )}
+      <Button asChild variant="outline" size="sm" className="max-md:h-11">
+        <Link href={`/dashboard/admin/${user.role === "manager" ? "managers" : "customers"}/${user.id}`}>View details</Link>
+      </Button>
       <ConfirmDialog
         trigger={
           <Button variant="outline" size="sm" className={cn("max-md:h-11", !isSuspended && "text-danger hover:text-danger")} disabled={mutation.isPending}>
