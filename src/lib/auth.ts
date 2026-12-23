@@ -1,4 +1,5 @@
 import { betterAuth } from "better-auth";
+import { createAuthMiddleware } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
 import { jwt } from "better-auth/plugins";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
@@ -10,6 +11,15 @@ const db = client.db(); // uses the database name in the connection string (Dawa
 export const auth = betterAuth({
   // Passing `client` lets Better Auth use transactions (Atlas supports them)
   database: mongodbAdapter(db, { client }),
+
+  // Runs before every auth call, also the server-side ones (getSession, getToken).
+  // If a first connection ever fails, the driver keeps the closed connection and every query after it
+  // fails with "Topology is closed". connect() opens a new one then, and does nothing when all is well.
+  hooks: {
+    before: createAuthMiddleware(async () => {
+      await client.connect();
+    }),
+  },
 
   emailAndPassword: {
     enabled: true,
