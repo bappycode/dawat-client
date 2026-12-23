@@ -1,49 +1,37 @@
-"use client"
+"use client";
 
-import { useTheme } from "next-themes"
-import { Toaster as Sonner, type ToasterProps } from "sonner"
-import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
+import { CircleCheckIcon, InfoIcon, Loader2Icon, OctagonXIcon, TriangleAlertIcon } from "lucide-react";
+import { Toaster as Sonner, type ToasterProps } from "sonner";
 
-const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme = "system" } = useTheme()
+const icons = {
+  success: <CircleCheckIcon className="size-5" />,
+  info: <InfoIcon className="size-5" />,
+  warning: <TriangleAlertIcon className="size-5" />,
+  error: <OctagonXIcon className="size-5" />,
+  loading: <Loader2Icon className="size-5 animate-spin" />,
+};
 
-  return (
-    <Sonner
-      theme={theme as ToasterProps["theme"]}
-      className="toaster group"
-      icons={{
-        success: (
-          <CircleCheckIcon className="size-4" />
-        ),
-        info: (
-          <InfoIcon className="size-4" />
-        ),
-        warning: (
-          <TriangleAlertIcon className="size-4" />
-        ),
-        error: (
-          <OctagonXIcon className="size-4" />
-        ),
-        loading: (
-          <Loader2Icon className="size-4 animate-spin" />
-        ),
-      }}
-      style={
-        {
-          "--normal-bg": "var(--popover)",
-          "--normal-text": "var(--popover-foreground)",
-          "--normal-border": "var(--border)",
-          "--border-radius": "var(--radius)",
-        } as React.CSSProperties
-      }
-      toastOptions={{
-        classNames: {
-          toast: "cn-toast",
-        },
-      }}
-      {...props}
-    />
-  )
-}
-
-export { Toaster }
+// The pop-up messages, at the top right of every page. "unstyled" drops Sonner's own look,
+// so these classes are the whole design: a white card with a colour for each kind of message.
+export const Toaster = (props: ToasterProps) => (
+  <Sonner
+    position="top-right"
+    offset={{ top: 20, right: 20 }}
+    mobileOffset={{ top: 12, right: 12, left: 12 }}
+    icons={icons}
+    toastOptions={{
+      unstyled: true,
+      classNames: {
+        toast: "flex w-full items-center gap-3 rounded-2xl border border-l-4 border-line bg-white p-4 font-sans shadow-lg",
+        icon: "flex size-9 shrink-0 items-center justify-center rounded-full bg-sand text-copper-dark",
+        title: "text-sm font-semibold text-ink",
+        description: "text-sm text-ink-soft",
+        success: "border-l-success! [&_[data-icon]]:bg-mint! [&_[data-icon]]:text-emerald!",
+        error: "border-l-danger! [&_[data-icon]]:bg-danger/10! [&_[data-icon]]:text-danger!",
+        warning: "border-l-saffron-deep!",
+        info: "border-l-emerald-light!",
+      },
+    }}
+    {...props}
+  />
+);
